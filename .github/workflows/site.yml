@@ -34,6 +34,11 @@ jobs:
         with:
           go-version-file: go.mod
       - run: pnpm install --frozen-lockfile
+      # Ubuntu 24.04 stops a user namespace without privileges, which the
+      # sandbox of Chrome needs. chromedp's own workflow lifts the limit the
+      # same way, so that Chrome runs with its sandbox.
+      - name: Allow the sandbox of Chrome
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       # The runner has Chrome, so go test also runs each tutorial in it and
       # compares its output with its expected.txt.
       - run: bash scripts/precommit.sh
