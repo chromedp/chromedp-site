@@ -13,21 +13,13 @@ rules govern it:
 3. An identifier is never renumbered.
 
 An item that is finished or abandoned keeps its heading and gains a status
-in that heading, as in `## W1. Publish the site at chromedp.dev: Done`. The
-statuses in use are `Done`, `Dropped` and `Superseded by Wn`. A heading with
-no status is open.
+in that heading, as in `## W1. Publish the site at chromedp.dev: Done
 
-## W1. Publish the site at chromedp.dev
-
-`.github/workflows/site.yml` publishes `dist/` to GitHub Pages from `main`
-when the variable `PAGES_ENABLED` is `true`. A maintainer must:
-
-1. Turn on GitHub Pages for `chromedp/chromedp-site`, with "GitHub Actions"
-   as the source, and the custom domain `chromedp.dev`.
-2. Set the variable `PAGES_ENABLED` of the repository to `true`.
-3. Turn on "Enforce HTTPS" when the certificate is ready.
-
-The DNS already points at GitHub Pages. See [DEPLOY.md](DEPLOY.md).
+Done on 2026-11-30. GitHub Pages serves the site from the workflow
+`.github/workflows/site.yml`, with the custom domain `chromedp.dev`, and the
+variable `PAGES_ENABLED` is `true`. "Enforce HTTPS" is on, so `http` goes to
+`https`, and `www.chromedp.dev` goes to `chromedp.dev`. See
+[DEPLOY.md](DEPLOY.md).
 
 ## W2. A service to sign editors in with GitHub
 
