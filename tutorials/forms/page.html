@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sign up</title>
+    <style>
+      body {
+        font:
+          18px/1.5 system-ui,
+          sans-serif;
+        margin: 0;
+        padding: 40px;
+        background: #f4f7fb;
+        color: #1d2733;
+      }
+      main {
+        max-width: 560px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 12px;
+        padding: 28px 40px;
+        box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+      }
+      h1 {
+        margin-top: 0;
+        color: #1a73e8;
+      }
+      label {
+        display: block;
+        margin: 14px 0 4px;
+        font-weight: 600;
+      }
+      input[type="text"],
+      input[type="email"],
+      select {
+        font: inherit;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 10px;
+        border: 1px solid #c4ccd6;
+        border-radius: 6px;
+      }
+      .check {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 400;
+      }
+      button {
+        font: inherit;
+        margin-top: 20px;
+        padding: 10px 22px;
+        border: 0;
+        border-radius: 8px;
+        background: #1a73e8;
+        color: #fff;
+      }
+      #answer {
+        margin-top: 20px;
+        padding: 14px;
+        border-radius: 8px;
+        background: #e6f4ea;
+        color: #137333;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Sign up</h1>
+      <form id="signup">
+        <label for="name">Name</label>
+        <input id="name" type="text" name="name" />
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" />
+        <label for="plan">Plan</label>
+        <select id="plan" name="plan">
+          <option value="free">Free</option>
+          <option value="pro">Pro</option>
+        </select>
+        <label class="check"
+          ><input id="terms" type="checkbox" name="terms" /> I accept the terms</label
+        >
+        <button type="submit">Sign up</button>
+      </form>
+      <p id="answer" hidden></p>
+    </main>
+    <script>
+      document.getElementById("signup").addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        const f = new FormData(ev.target);
+        const answer = document.getElementById("answer");
+        answer.textContent = f.get("terms")
+          ? `Welcome, ${f.get("name")}! The ${f.get("plan")} plan is ready for ${f.get("email")}.`
+          : "Accept the terms first.";
+        answer.hidden = false;
+      });
+    </script>
+  </body>
+</html>

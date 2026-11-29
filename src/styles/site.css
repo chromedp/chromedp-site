@@ -1,0 +1,244 @@
+/* The colors of the site. The accent is the blue of the chromedp logo. The
+   column of the content is wider than Starlight's 45rem, so that a recording
+   can show the code and the page side by side. */
+:root {
+  --sl-content-width: 52rem;
+  --sl-color-accent-low: #10264d;
+  --sl-color-accent: #6fa3f7;
+  --sl-color-accent-high: #cfe0fd;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #dbe7fd;
+  --sl-color-accent: #1a5fd0;
+  --sl-color-accent-high: #0e2f6b;
+}
+
+/* A recording before it plays: the last frame, and a button over it.
+   src/lib/directives.mjs writes the figure, and src/scripts/player.ts
+   replaces the stage with the player. */
+.cdp-rec {
+  margin: 1.5rem 0;
+}
+
+.cdp-rec__stage {
+  position: relative;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: var(--sl-color-gray-6);
+}
+
+.cdp-rec__poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.55;
+}
+
+.cdp-rec__start {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sl-color-accent);
+  color: var(--sl-color-black);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cdp-rec__start:focus-visible {
+  outline: 3px solid var(--sl-color-accent-high);
+  outline-offset: 3px;
+}
+
+.cdp-rec figcaption {
+  margin-top: 0.5rem;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
+
+.cdp-rec__steps {
+  margin-top: 0.5rem;
+  font-size: var(--sl-text-sm);
+}
+
+.cdp-rec__steps li span {
+  color: var(--sl-color-gray-3);
+}
+
+/* The player: the code of run.go next to the page, then the controls, the
+   step and the protocol messages of the step. On a narrow screen, the code is
+   above the page. */
+.cdp-player {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  background: var(--sl-color-gray-7, var(--sl-color-black));
+}
+
+.cdp-player:focus-visible {
+  outline: 3px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+.cdp-player__panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+@media (max-width: 72rem) {
+  .cdp-player__panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cdp-player__code {
+    max-height: 16rem;
+  }
+}
+
+.cdp-player__code {
+  /* The player scrolls the code to the line of the step with offsetTop,
+     which needs the code to be the offset parent of its lines. */
+  position: relative;
+  max-height: 26rem;
+  overflow: auto;
+  border-radius: 0.375rem;
+  background: var(--sl-color-gray-6);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.cdp-player__code pre {
+  margin: 0;
+  padding: 0.5rem 0;
+  background: none;
+  border: 0;
+}
+
+.cdp-player__code pre {
+  min-width: max-content;
+}
+
+.cdp-player__line {
+  display: block;
+  padding: 0 0.75rem 0 0.5rem;
+  white-space: pre;
+}
+
+.cdp-player__line::before {
+  content: attr(data-n);
+  display: inline-block;
+  width: 2rem;
+  margin-right: 0.5rem;
+  text-align: right;
+  color: var(--sl-color-gray-3);
+}
+
+.cdp-player__line--on {
+  background: var(--sl-color-accent-low);
+  box-shadow: inset 3px 0 0 var(--sl-color-accent);
+}
+
+.cdp-player__screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.375rem;
+  border: 1px solid var(--sl-color-gray-5);
+}
+
+.cdp-player__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.cdp-player__btn {
+  min-width: 2.5rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.375rem;
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-white);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cdp-player__play {
+  background: var(--sl-color-accent);
+  color: var(--sl-color-black);
+  border-color: var(--sl-color-accent);
+}
+
+.cdp-player__scrub {
+  flex: 1 1 10rem;
+  accent-color: var(--sl-color-accent);
+}
+
+.cdp-player__time {
+  font-size: var(--sl-text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--sl-color-gray-2);
+}
+
+.cdp-player__speed {
+  font: inherit;
+  font-size: var(--sl-text-sm);
+}
+
+.cdp-player__step {
+  margin: 0.75rem 0 0;
+  font-family: var(--__sl-font-mono);
+  font-size: var(--sl-text-sm);
+}
+
+.cdp-player__log {
+  margin-top: 0.5rem;
+  font-size: var(--sl-text-xs);
+}
+
+.cdp-player__log ol {
+  max-height: 14rem;
+  overflow: auto;
+  margin: 0.5rem 0 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.cdp-player__msg {
+  margin: 0;
+  padding: 0.15rem 0;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--sl-color-gray-6);
+}
+
+.cdp-player__dir {
+  display: inline-block;
+  width: 1.25rem;
+}
+
+.cdp-player__msg--send .cdp-player__dir {
+  color: var(--sl-color-accent);
+}
+
+.cdp-player__msg--recv .cdp-player__dir {
+  color: var(--sl-color-green);
+}
+
+.cdp-player__text {
+  color: var(--sl-color-gray-3);
+}
+
+.cdp-player__note {
+  margin: 0.5rem 0 0;
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+}

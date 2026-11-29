@@ -1,0 +1,2864 @@
+{
+  "title": "Fill in a form",
+  "file": "tutorials/forms/run.go",
+  "source": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"io\"\n\n\t\"github.com/chromedp/chromedp\"\n)\n\n// run fills in the form of the page at url, submits it, and prints the\n// answer that the page shows.\nfunc run(ctx context.Context, w io.Writer, url string) error {\n\tif err := chromedp.Do(ctx, chromedp.Navigate(url)); err != nil {\n\t\treturn fmt.Errorf(\"loading the page: %w\", err)\n\t}\n\n\t// SendKeys types into a field, one key at a time, as a person does.\n\tif err := chromedp.Do(ctx, chromedp.SendKeys(chromedp.CSS(\"#name\"), \"Ada Lovelace\")); err != nil {\n\t\treturn fmt.Errorf(\"typing the name: %w\", err)\n\t}\n\tif err := chromedp.Do(ctx, chromedp.SendKeys(chromedp.CSS(\"#email\"), \"ada@example.com\")); err != nil {\n\t\treturn fmt.Errorf(\"typing the email: %w\", err)\n\t}\n\n\t// SetValue sets the value of a field at once. For a select, the value is\n\t// the value of one of its options.\n\tif err := chromedp.Do(ctx, chromedp.SetValue(chromedp.CSS(\"#plan\"), \"pro\")); err != nil {\n\t\treturn fmt.Errorf(\"choosing the plan: %w\", err)\n\t}\n\n\t// Click checks a checkbox, as a person does.\n\tif err := chromedp.Do(ctx, chromedp.Click(chromedp.CSS(\"#terms\"))); err != nil {\n\t\treturn fmt.Errorf(\"accepting the terms: %w\", err)\n\t}\n\n\t// Click the submit button, as a person does. The page then runs its\n\t// handler of the submit event. Submit calls form.submit() instead, which\n\t// sends the form and runs no handler.\n\tif err := chromedp.Do(ctx, chromedp.Click(chromedp.CSS(`button[type=\"submit\"]`))); err != nil {\n\t\treturn fmt.Errorf(\"submitting the form: %w\", err)\n\t}\n\n\t// The page shows its answer when the form is submitted. NodeVisible\n\t// makes Text wait until the answer is visible.\n\tanswer, err := chromedp.Run(ctx, chromedp.Text(chromedp.CSS(\"#answer\"), chromedp.NodeVisible))\n\tif err != nil {\n\t\treturn fmt.Errorf(\"reading the answer: %w\", err)\n\t}\n\tfmt.Fprintf(w, \"answer: %s\\n\", answer)\n\treturn nil\n}\n",
+  "width": 960,
+  "height": 600,
+  "duration": 8552,
+  "browser": "Chrome/158.0.8127.88",
+  "frames": [
+    {
+      "t": 603,
+      "file": "frames/0001.jpg"
+    },
+    {
+      "t": 1219,
+      "file": "frames/0002.jpg"
+    },
+    {
+      "t": 1350,
+      "file": "frames/0003.jpg"
+    },
+    {
+      "t": 1635,
+      "file": "frames/0004.jpg"
+    },
+    {
+      "t": 1841,
+      "file": "frames/0005.jpg"
+    },
+    {
+      "t": 2087,
+      "file": "frames/0006.jpg"
+    },
+    {
+      "t": 2334,
+      "file": "frames/0007.jpg"
+    },
+    {
+      "t": 2498,
+      "file": "frames/0008.jpg"
+    },
+    {
+      "t": 2703,
+      "file": "frames/0009.jpg"
+    },
+    {
+      "t": 3304,
+      "file": "frames/0010.jpg"
+    },
+    {
+      "t": 3430,
+      "file": "frames/0011.jpg"
+    },
+    {
+      "t": 3676,
+      "file": "frames/0012.jpg"
+    },
+    {
+      "t": 3922,
+      "file": "frames/0013.jpg"
+    },
+    {
+      "t": 4169,
+      "file": "frames/0014.jpg"
+    },
+    {
+      "t": 4418,
+      "file": "frames/0015.jpg"
+    },
+    {
+      "t": 4666,
+      "file": "frames/0016.jpg"
+    },
+    {
+      "t": 4912,
+      "file": "frames/0017.jpg"
+    },
+    {
+      "t": 5159,
+      "file": "frames/0018.jpg"
+    },
+    {
+      "t": 5760,
+      "file": "frames/0019.jpg"
+    },
+    {
+      "t": 6363,
+      "file": "frames/0020.jpg"
+    },
+    {
+      "t": 7056,
+      "file": "frames/0021.jpg"
+    },
+    {
+      "t": 7749,
+      "file": "frames/0022.jpg"
+    }
+  ],
+  "steps": [
+    {
+      "t": 600,
+      "line": 14,
+      "code": "if err := chromedp.Do(ctx, chromedp.Navigate(url)); err != nil {"
+    },
+    {
+      "t": 1218,
+      "line": 19,
+      "code": "if err := chromedp.Do(ctx, chromedp.SendKeys(chromedp.CSS(\"#name\"), \"Ada Lovelace\")); err != nil {"
+    },
+    {
+      "t": 3304,
+      "line": 22,
+      "code": "if err := chromedp.Do(ctx, chromedp.SendKeys(chromedp.CSS(\"#email\"), \"ada@example.com\")); err != nil {"
+    },
+    {
+      "t": 5760,
+      "line": 28,
+      "code": "if err := chromedp.Do(ctx, chromedp.SetValue(chromedp.CSS(\"#plan\"), \"pro\")); err != nil {"
+    },
+    {
+      "t": 6362,
+      "line": 33,
+      "code": "if err := chromedp.Do(ctx, chromedp.Click(chromedp.CSS(\"#terms\"))); err != nil {"
+    },
+    {
+      "t": 7055,
+      "line": 40,
+      "code": "if err := chromedp.Do(ctx, chromedp.Click(chromedp.CSS(`button[type=\"submit\"]`))); err != nil {"
+    },
+    {
+      "t": 7749,
+      "line": 46,
+      "code": "answer, err := chromedp.Run(ctx, chromedp.Text(chromedp.CSS(\"#answer\"), chromedp.NodeVisible))"
+    }
+  ],
+  "messages": [
+    {
+      "t": 600,
+      "dir": "send",
+      "method": "Page.navigate",
+      "id": 19,
+      "line": 14,
+      "text": "{\"url\":\"http://127.0.0.1:33753\"}"
+    },
+    {
+      "t": 601,
+      "dir": "recv",
+      "method": "Page.lifecycleEvent",
+      "line": 14,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"loaderId\":\"23C7F7A28DCBF74C7943B1D6608D14BD\",\"name\":\"networkAlmostIdle\",\"timestamp\":151862.605143}"
+    },
+    {
+      "t": 601,
+      "dir": "recv",
+      "method": "Page.lifecycleEvent",
+      "line": 14,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"loaderId\":\"23C7F7A28DCBF74C7943B1D6608D14BD\",\"name\":\"networkIdle\",\"timestamp\":151862.605143}"
+    },
+    {
+      "t": 602,
+      "dir": "recv",
+      "method": "Page.frameStartedNavigating",
+      "line": 14,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"url\":\"http://127.0.0.1:33753/\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"navigationType\":\"differentDocument\"}"
+    },
+    {
+      "t": 602,
+      "dir": "recv",
+      "method": "Page.frameStartedLoading",
+      "line": 14,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\"}"
+    },
+    {
+      "t": 603,
+      "dir": "recv",
+      "method": "Network.requestWillBeSent",
+      "line": 14,
+      "text": "{\"requestId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"documentURL\":\"http://127.0.0.1:33753/\",\"request\":{\"url\":\"http://127.0.0.1:33753/\",\"method\":\"GET\",\"headers\":{\"Upgrade-Insecure-Requests\":\"1\",\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 …"
+    },
+    {
+      "t": 603,
+      "dir": "recv",
+      "method": "",
+      "id": 20,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 603,
+      "dir": "recv",
+      "method": "",
+      "id": 21,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 604,
+      "dir": "recv",
+      "method": "Network.responseReceived",
+      "line": 14,
+      "text": "{\"requestId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"timestamp\":151863.222892,\"type\":\"Document\",\"response\":{\"url\":\"http://127.0.0.1:33753/\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Content-Type\":\"text/html; charset=utf-8\",\"Date\":\"Sun, 29 Nov 2026 22:51:22 …"
+    },
+    {
+      "t": 604,
+      "dir": "recv",
+      "method": "Network.requestWillBeSentExtraInfo",
+      "line": 14,
+      "text": "{\"requestId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"associatedCookies\":[],\"headers\":{\"Accept\":\"text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7\",\"Accept-Encoding\":\"gzip, deflate, br, zstd\",\"Accept-Language\"…"
+    },
+    {
+      "t": 604,
+      "dir": "recv",
+      "method": "Page.navigate",
+      "id": 19,
+      "line": 14,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"isDownload\":false}"
+    },
+    {
+      "t": 605,
+      "dir": "recv",
+      "method": "Network.responseReceivedExtraInfo",
+      "line": 14,
+      "text": "{\"requestId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"blockedCookies\":[],\"headers\":{\"Content-Type\":\"text/html; charset=utf-8\",\"Date\":\"Sun, 29 Nov 2026 22:51:22 GMT\",\"Transfer-Encoding\":\"chunked\"},\"resourceIPAddressSpace\":\"Loopback\",\"statusCode\":200,\"headersText\":\"HTTP/1.1 200 OK\\r\\nContent-Type: text/htm…"
+    },
+    {
+      "t": 605,
+      "dir": "recv",
+      "method": "Runtime.executionContextsCleared",
+      "line": 14,
+      "text": ""
+    },
+    {
+      "t": 605,
+      "dir": "recv",
+      "method": "Page.lifecycleEvent",
+      "line": 14,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"name\":\"init\",\"timestamp\":151863.224392}"
+    },
+    {
+      "t": 606,
+      "dir": "recv",
+      "method": "Runtime.executionContextsCleared",
+      "line": 14,
+      "text": ""
+    },
+    {
+      "t": 606,
+      "dir": "recv",
+      "method": "Page.frameNavigated",
+      "line": 14,
+      "text": "{\"frame\":{\"id\":\"326660D7AF01EAC3D73E71BD4161342C\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"url\":\"http://127.0.0.1:33753/\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:33753\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},…"
+    },
+    {
+      "t": 606,
+      "dir": "recv",
+      "method": "Network.policyUpdated",
+      "line": 14,
+      "text": ""
+    },
+    {
+      "t": 609,
+      "dir": "recv",
+      "method": "Target.targetInfoChanged",
+      "line": 14,
+      "text": "{\"targetInfo\":{\"targetId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"type\":\"page\",\"title\":\"127.0.0.1:33753\",\"url\":\"http://127.0.0.1:33753/\",\"attached\":true,\"canAccessOpener\":false,\"browserContextId\":\"32E548F44747B5ABE7F57F3C55FB63D3\"}}"
+    },
+    {
+      "t": 609,
+      "dir": "recv",
+      "method": "Target.targetInfoChanged",
+      "line": 14,
+      "text": "{\"targetInfo\":{\"targetId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"type\":\"page\",\"title\":\"127.0.0.1:33753\",\"url\":\"http://127.0.0.1:33753/\",\"attached\":true,\"canAccessOpener\":false,\"browserContextId\":\"32E548F44747B5ABE7F57F3C55FB63D3\"}}"
+    },
+    {
+      "t": 609,
+      "dir": "recv",
+      "method": "DOM.documentUpdated",
+      "line": 14,
+      "text": ""
+    },
+    {
+      "t": 609,
+      "dir": "recv",
+      "method": "Network.dataReceived",
+      "line": 14,
+      "text": "{\"requestId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"timestamp\":151863.224844,\"dataLength\":2155,\"encodedDataLength\":0}"
+    },
+    {
+      "t": 609,
+      "dir": "recv",
+      "method": "Runtime.executionContextCreated",
+      "line": 14,
+      "text": "{\"context\":{\"id\":2,\"origin\":\"http://127.0.0.1:33753\",\"name\":\"\",\"uniqueId\":\"8077642749134083870.-7541262941314023805\",\"auxData\":{\"isDefault\":true,\"type\":\"default\",\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\"}}}"
+    },
+    {
+      "t": 609,
+      "dir": "recv",
+      "method": "Network.loadingFinished",
+      "line": 14,
+      "text": "{\"requestId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"timestamp\":151863.222417,\"encodedDataLength\":2291,\"encodedBodyLength\":2155}"
+    },
+    {
+      "t": 609,
+      "dir": "recv",
+      "method": "DOM.documentUpdated",
+      "line": 14,
+      "text": ""
+    },
+    {
+      "t": 609,
+      "dir": "send",
+      "method": "DOM.getDocument",
+      "id": 22,
+      "line": 14,
+      "text": ""
+    },
+    {
+      "t": 609,
+      "dir": "recv",
+      "method": "Page.domContentEventFired",
+      "line": 14,
+      "text": "{\"timestamp\":151863.227051}"
+    },
+    {
+      "t": 609,
+      "dir": "recv",
+      "method": "Page.lifecycleEvent",
+      "line": 14,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"name\":\"DOMContentLoaded\",\"timestamp\":151863.227051}"
+    },
+    {
+      "t": 615,
+      "dir": "recv",
+      "method": "Page.loadEventFired",
+      "line": 14,
+      "text": "{\"timestamp\":151863.234309}"
+    },
+    {
+      "t": 615,
+      "dir": "recv",
+      "method": "Page.lifecycleEvent",
+      "line": 14,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"name\":\"load\",\"timestamp\":151863.234309}"
+    },
+    {
+      "t": 615,
+      "dir": "recv",
+      "method": "CSS.styleSheetAdded",
+      "line": 14,
+      "text": "{\"header\":{\"styleSheetId\":\"style-sheet-2950418-1\",\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"sourceURL\":\"http://127.0.0.1:33753/\",\"origin\":\"regular\",\"title\":\"\",\"ownerNode\":7,\"disabled\":false,\"isInline\":true,\"isMutable\":false,\"isConstructed\":false,\"startLine\":5,\"startColumn\":11,\"length\":901,\"endLi…"
+    },
+    {
+      "t": 616,
+      "dir": "recv",
+      "method": "Page.frameStoppedLoading",
+      "line": 14,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\"}"
+    },
+    {
+      "t": 617,
+      "dir": "recv",
+      "method": "DOM.getDocument",
+      "id": 22,
+      "line": 14,
+      "text": "{\"root\":{\"nodeId\":1,\"backendNodeId\":8,\"nodeType\":9,\"nodeName\":\"#document\",\"localName\":\"\",\"nodeValue\":\"\",\"childNodeCount\":2,\"children\":[{\"nodeId\":2,\"parentId\":1,\"backendNodeId\":9,\"nodeType\":10,\"nodeName\":\"html\",\"localName\":\"\",\"nodeValue\":\"\",\"publicId\":\"\",\"systemId\":\"\"},{\"nodeId\":3,\"parentId\":1,\"backe…"
+    },
+    {
+      "t": 617,
+      "dir": "recv",
+      "method": "CSS.mediaQueryResultChanged",
+      "line": 14,
+      "text": ""
+    },
+    {
+      "t": 617,
+      "dir": "recv",
+      "method": "Network.requestWillBeSent",
+      "line": 14,
+      "text": "{\"requestId\":\"2950418.2\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"documentURL\":\"http://127.0.0.1:33753/\",\"request\":{\"url\":\"http://127.0.0.1:33753/favicon.ico\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Linux\\\"\",\"Referer\":\"http://127.0.0.1:33753/\",\"User-Agent\":\"Mozilla/5.0 (X11; Linux x8…"
+    },
+    {
+      "t": 617,
+      "dir": "recv",
+      "method": "Network.requestWillBeSentExtraInfo",
+      "line": 19,
+      "text": "{\"requestId\":\"2950418.2\",\"associatedCookies\":[],\"headers\":{\"Accept\":\"image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8\",\"Accept-Encoding\":\"gzip, deflate, br, zstd\",\"Accept-Language\":\"en-US,en;q=0.9\",\"Connection\":\"keep-alive\",\"Host\":\"127.0.0.1:33753\",\"Referer\":\"http://127.0.0…"
+    },
+    {
+      "t": 1218,
+      "dir": "send",
+      "method": "DOM.querySelector",
+      "id": 23,
+      "line": 19,
+      "text": "{\"nodeId\":1,\"selector\":\"#name\"}"
+    },
+    {
+      "t": 1218,
+      "dir": "recv",
+      "method": "Network.responseReceivedExtraInfo",
+      "line": 19,
+      "text": "{\"requestId\":\"2950418.2\",\"blockedCookies\":[],\"headers\":{\"Content-Type\":\"text/html; charset=utf-8\",\"Date\":\"Sun, 29 Nov 2026 22:51:22 GMT\",\"Transfer-Encoding\":\"chunked\"},\"resourceIPAddressSpace\":\"Loopback\",\"statusCode\":200,\"headersText\":\"HTTP/1.1 200 OK\\r\\nContent-Type: text/html; charset=utf-8\\r\\nDat…"
+    },
+    {
+      "t": 1218,
+      "dir": "send",
+      "method": "DOM.getDocument",
+      "id": 24,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1218,
+      "dir": "recv",
+      "method": "Network.responseReceived",
+      "line": 19,
+      "text": "{\"requestId\":\"2950418.2\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"timestamp\":151863.236776,\"type\":\"Other\",\"response\":{\"url\":\"http://127.0.0.1:33753/favicon.ico\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Transfer-Encoding\":\"chunked\",\"Date\":\"Sun, 29 Nov 2026 22:51:22 GMT\",\"Content-Type\":\"text/h…"
+    },
+    {
+      "t": 1218,
+      "dir": "recv",
+      "method": "Network.dataReceived",
+      "line": 19,
+      "text": "{\"requestId\":\"2950418.2\",\"timestamp\":151863.236801,\"dataLength\":2155,\"encodedDataLength\":0}"
+    },
+    {
+      "t": 1218,
+      "dir": "recv",
+      "method": "Network.dataReceived",
+      "line": 19,
+      "text": "{\"requestId\":\"2950418.2\",\"timestamp\":151863.236879,\"dataLength\":0,\"encodedDataLength\":2167}"
+    },
+    {
+      "t": 1218,
+      "dir": "recv",
+      "method": "Network.loadingFinished",
+      "line": 19,
+      "text": "{\"requestId\":\"2950418.2\",\"timestamp\":151863.236756,\"encodedDataLength\":2291,\"encodedBodyLength\":2155}"
+    },
+    {
+      "t": 1218,
+      "dir": "recv",
+      "method": "Page.lifecycleEvent",
+      "line": 19,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"name\":\"firstMeaningfulPaintCandidate\",\"timestamp\":151863.245732}"
+    },
+    {
+      "t": 1218,
+      "dir": "recv",
+      "method": "Page.lifecycleEvent",
+      "line": 19,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"name\":\"firstContentfulPaint\",\"timestamp\":151863.245732}"
+    },
+    {
+      "t": 1218,
+      "dir": "recv",
+      "method": "Page.lifecycleEvent",
+      "line": 19,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"name\":\"firstPaint\",\"timestamp\":151863.245732}"
+    },
+    {
+      "t": 1218,
+      "dir": "recv",
+      "method": "Page.lifecycleEvent",
+      "line": 19,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"name\":\"networkAlmostIdle\",\"timestamp\":151863.233748}"
+    },
+    {
+      "t": 1218,
+      "dir": "recv",
+      "method": "Page.lifecycleEvent",
+      "line": 19,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"name\":\"firstMeaningfulPaint\",\"timestamp\":151863.245732}"
+    },
+    {
+      "t": 1218,
+      "dir": "recv",
+      "method": "Page.lifecycleEvent",
+      "line": 19,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"name\":\"networkIdle\",\"timestamp\":151863.236892}"
+    },
+    {
+      "t": 1218,
+      "dir": "recv",
+      "method": "DOM.setChildNodes",
+      "line": 19,
+      "text": "{\"parentId\":5,\"nodes\":[{\"nodeId\":6,\"parentId\":5,\"backendNodeId\":13,\"nodeType\":1,\"nodeName\":\"MAIN\",\"localName\":\"main\",\"nodeValue\":\"\",\"childNodeCount\":3,\"attributes\":[]},{\"nodeId\":7,\"parentId\":5,\"backendNodeId\":14,\"nodeType\":1,\"nodeName\":\"SCRIPT\",\"localName\":\"script\",\"nodeValue\":\"\",\"childNodeCount\":1,…"
+    },
+    {
+      "t": 1218,
+      "dir": "recv",
+      "method": "DOM.setChildNodes",
+      "line": 19,
+      "text": "{\"parentId\":6,\"nodes\":[{\"nodeId\":9,\"parentId\":6,\"backendNodeId\":16,\"nodeType\":1,\"nodeName\":\"H1\",\"localName\":\"h1\",\"nodeValue\":\"\",\"childNodeCount\":1,\"children\":[{\"nodeId\":10,\"parentId\":9,\"backendNodeId\":17,\"nodeType\":3,\"nodeName\":\"#text\",\"localName\":\"\",\"nodeValue\":\"Sign up\"}],\"attributes\":[]},{\"nodeId…"
+    },
+    {
+      "t": 1218,
+      "dir": "recv",
+      "method": "DOM.setChildNodes",
+      "line": 19,
+      "text": "{\"parentId\":11,\"nodes\":[{\"nodeId\":13,\"parentId\":11,\"backendNodeId\":19,\"nodeType\":1,\"nodeName\":\"LABEL\",\"localName\":\"label\",\"nodeValue\":\"\",\"childNodeCount\":1,\"children\":[{\"nodeId\":14,\"parentId\":13,\"backendNodeId\":20,\"nodeType\":3,\"nodeName\":\"#text\",\"localName\":\"\",\"nodeValue\":\"Name\"}],\"attributes\":[\"for…"
+    },
+    {
+      "t": 1219,
+      "dir": "recv",
+      "method": "DOM.querySelector",
+      "id": 23,
+      "line": 19,
+      "text": "{\"nodeId\":15}"
+    },
+    {
+      "t": 1219,
+      "dir": "recv",
+      "method": "DOM.getDocument",
+      "id": 24,
+      "line": 19,
+      "text": "{\"root\":{\"nodeId\":34,\"backendNodeId\":8,\"nodeType\":9,\"nodeName\":\"#document\",\"localName\":\"\",\"nodeValue\":\"\",\"childNodeCount\":2,\"children\":[{\"nodeId\":35,\"parentId\":34,\"backendNodeId\":9,\"nodeType\":10,\"nodeName\":\"html\",\"localName\":\"\",\"nodeValue\":\"\",\"publicId\":\"\",\"systemId\":\"\"},{\"nodeId\":36,\"parentId\":34,\"…"
+    },
+    {
+      "t": 1219,
+      "dir": "recv",
+      "method": "",
+      "id": 25,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 1224,
+      "dir": "send",
+      "method": "DOM.querySelector",
+      "id": 26,
+      "line": 19,
+      "text": "{\"nodeId\":34,\"selector\":\"#name\"}"
+    },
+    {
+      "t": 1224,
+      "dir": "recv",
+      "method": "DOM.setChildNodes",
+      "line": 19,
+      "text": "{\"parentId\":38,\"nodes\":[{\"nodeId\":39,\"parentId\":38,\"backendNodeId\":13,\"nodeType\":1,\"nodeName\":\"MAIN\",\"localName\":\"main\",\"nodeValue\":\"\",\"childNodeCount\":3,\"attributes\":[]},{\"nodeId\":40,\"parentId\":38,\"backendNodeId\":14,\"nodeType\":1,\"nodeName\":\"SCRIPT\",\"localName\":\"script\",\"nodeValue\":\"\",\"childNodeCoun…"
+    },
+    {
+      "t": 1225,
+      "dir": "recv",
+      "method": "DOM.setChildNodes",
+      "line": 19,
+      "text": "{\"parentId\":39,\"nodes\":[{\"nodeId\":42,\"parentId\":39,\"backendNodeId\":16,\"nodeType\":1,\"nodeName\":\"H1\",\"localName\":\"h1\",\"nodeValue\":\"\",\"childNodeCount\":1,\"children\":[{\"nodeId\":43,\"parentId\":42,\"backendNodeId\":17,\"nodeType\":3,\"nodeName\":\"#text\",\"localName\":\"\",\"nodeValue\":\"Sign up\"}],\"attributes\":[]},{\"no…"
+    },
+    {
+      "t": 1225,
+      "dir": "recv",
+      "method": "DOM.setChildNodes",
+      "line": 19,
+      "text": "{\"parentId\":44,\"nodes\":[{\"nodeId\":46,\"parentId\":44,\"backendNodeId\":19,\"nodeType\":1,\"nodeName\":\"LABEL\",\"localName\":\"label\",\"nodeValue\":\"\",\"childNodeCount\":1,\"children\":[{\"nodeId\":47,\"parentId\":46,\"backendNodeId\":20,\"nodeType\":3,\"nodeName\":\"#text\",\"localName\":\"\",\"nodeValue\":\"Name\"}],\"attributes\":[\"for…"
+    },
+    {
+      "t": 1225,
+      "dir": "recv",
+      "method": "DOM.querySelector",
+      "id": 26,
+      "line": 19,
+      "text": "{\"nodeId\":48}"
+    },
+    {
+      "t": 1225,
+      "dir": "send",
+      "method": "DOM.getBoxModel",
+      "id": 27,
+      "line": 19,
+      "text": "{\"nodeId\":48}"
+    },
+    {
+      "t": 1225,
+      "dir": "recv",
+      "method": "DOM.getBoxModel",
+      "id": 27,
+      "line": 19,
+      "text": "{\"model\":{\"content\":[211,186.109375,749,186.109375,749,213.109375,211,213.109375],\"padding\":[201,178.109375,759,178.109375,759,221.109375,201,221.109375],\"border\":[200,177.109375,760,177.109375,760,222.109375,200,222.109375],\"margin\":[200,177.109375,760,177.109375,760,222.109375,200,222.109375],\"wid…"
+    },
+    {
+      "t": 1225,
+      "dir": "send",
+      "method": "DOM.resolveNode",
+      "id": 28,
+      "line": 19,
+      "text": "{\"nodeId\":48}"
+    },
+    {
+      "t": 1225,
+      "dir": "recv",
+      "method": "DOM.resolveNode",
+      "id": 28,
+      "line": 19,
+      "text": "{\"object\":{\"type\":\"object\",\"subtype\":\"node\",\"className\":\"HTMLInputElement\",\"description\":\"input#name\",\"objectId\":\"-2107738419379296331.2.1\"}}"
+    },
+    {
+      "t": 1226,
+      "dir": "send",
+      "method": "Runtime.callFunctionOn",
+      "id": 29,
+      "line": 19,
+      "text": "{\"functionDeclaration\":\"function visible() {\\n    return Boolean(this.offsetWidth || this.offsetHeight || this.getClientRects().length);\\n}\\n\",\"objectId\":\"-2107738419379296331.2.1\",\"silent\":true,\"returnByValue\":true}"
+    },
+    {
+      "t": 1226,
+      "dir": "recv",
+      "method": "Runtime.callFunctionOn",
+      "id": 29,
+      "line": 19,
+      "text": "{\"result\":{\"type\":\"boolean\",\"value\":true}}"
+    },
+    {
+      "t": 1226,
+      "dir": "send",
+      "method": "Runtime.releaseObject",
+      "id": 30,
+      "line": 19,
+      "text": "{\"objectId\":\"-2107738419379296331.2.1\"}"
+    },
+    {
+      "t": 1226,
+      "dir": "recv",
+      "method": "Runtime.releaseObject",
+      "id": 30,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1226,
+      "dir": "send",
+      "method": "DOM.focus",
+      "id": 31,
+      "line": 19,
+      "text": "{\"nodeId\":48}"
+    },
+    {
+      "t": 1227,
+      "dir": "recv",
+      "method": "DOM.focus",
+      "id": 31,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1267,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 32,
+      "line": 19,
+      "text": "{\"type\":\"keyDown\",\"modifiers\":8,\"code\":\"KeyA\",\"key\":\"A\",\"windowsVirtualKeyCode\":65,\"nativeVirtualKeyCode\":65}"
+    },
+    {
+      "t": 1268,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 32,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1308,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 33,
+      "line": 19,
+      "text": "{\"type\":\"char\",\"modifiers\":8,\"text\":\"A\",\"unmodifiedText\":\"a\",\"code\":\"KeyA\",\"key\":\"A\",\"windowsVirtualKeyCode\":65,\"nativeVirtualKeyCode\":65}"
+    },
+    {
+      "t": 1308,
+      "dir": "recv",
+      "method": "",
+      "id": 34,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 1309,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 33,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1349,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 35,
+      "line": 19,
+      "text": "{\"type\":\"keyUp\",\"modifiers\":8,\"code\":\"KeyA\",\"key\":\"A\",\"windowsVirtualKeyCode\":65,\"nativeVirtualKeyCode\":65}"
+    },
+    {
+      "t": 1350,
+      "dir": "recv",
+      "method": "",
+      "id": 36,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 1350,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 35,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1390,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 37,
+      "line": 19,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyD\",\"key\":\"d\",\"windowsVirtualKeyCode\":68,\"nativeVirtualKeyCode\":68}"
+    },
+    {
+      "t": 1390,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 37,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1430,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 38,
+      "line": 19,
+      "text": "{\"type\":\"char\",\"text\":\"d\",\"unmodifiedText\":\"d\",\"code\":\"KeyD\",\"key\":\"d\",\"windowsVirtualKeyCode\":100,\"nativeVirtualKeyCode\":100}"
+    },
+    {
+      "t": 1431,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 38,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1472,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 39,
+      "line": 19,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyD\",\"key\":\"d\",\"windowsVirtualKeyCode\":68,\"nativeVirtualKeyCode\":68}"
+    },
+    {
+      "t": 1472,
+      "dir": "recv",
+      "method": "",
+      "id": 40,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 1472,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 39,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1512,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 41,
+      "line": 19,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyA\",\"key\":\"a\",\"windowsVirtualKeyCode\":65,\"nativeVirtualKeyCode\":65}"
+    },
+    {
+      "t": 1513,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 41,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1553,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 42,
+      "line": 19,
+      "text": "{\"type\":\"char\",\"text\":\"a\",\"unmodifiedText\":\"a\",\"code\":\"KeyA\",\"key\":\"a\",\"windowsVirtualKeyCode\":97,\"nativeVirtualKeyCode\":97}"
+    },
+    {
+      "t": 1554,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 42,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1595,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 43,
+      "line": 19,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyA\",\"key\":\"a\",\"windowsVirtualKeyCode\":65,\"nativeVirtualKeyCode\":65}"
+    },
+    {
+      "t": 1595,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 43,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1595,
+      "dir": "recv",
+      "method": "",
+      "id": 44,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 1635,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 45,
+      "line": 19,
+      "text": "{\"type\":\"keyDown\",\"code\":\"Space\",\"key\":\" \",\"windowsVirtualKeyCode\":32,\"nativeVirtualKeyCode\":32}"
+    },
+    {
+      "t": 1636,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 45,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1676,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 46,
+      "line": 19,
+      "text": "{\"type\":\"char\",\"text\":\" \",\"unmodifiedText\":\" \",\"code\":\"Space\",\"key\":\" \",\"windowsVirtualKeyCode\":32,\"nativeVirtualKeyCode\":32}"
+    },
+    {
+      "t": 1677,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 46,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1718,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 47,
+      "line": 19,
+      "text": "{\"type\":\"keyUp\",\"code\":\"Space\",\"key\":\" \",\"windowsVirtualKeyCode\":32,\"nativeVirtualKeyCode\":32}"
+    },
+    {
+      "t": 1718,
+      "dir": "recv",
+      "method": "",
+      "id": 48,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 1718,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 47,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1758,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 49,
+      "line": 19,
+      "text": "{\"type\":\"keyDown\",\"modifiers\":8,\"code\":\"KeyL\",\"key\":\"L\",\"windowsVirtualKeyCode\":76,\"nativeVirtualKeyCode\":76}"
+    },
+    {
+      "t": 1759,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 49,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1799,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 50,
+      "line": 19,
+      "text": "{\"type\":\"char\",\"modifiers\":8,\"text\":\"L\",\"unmodifiedText\":\"l\",\"code\":\"KeyL\",\"key\":\"L\",\"windowsVirtualKeyCode\":76,\"nativeVirtualKeyCode\":76}"
+    },
+    {
+      "t": 1799,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 50,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1841,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 51,
+      "line": 19,
+      "text": "{\"type\":\"keyUp\",\"modifiers\":8,\"code\":\"KeyL\",\"key\":\"L\",\"windowsVirtualKeyCode\":76,\"nativeVirtualKeyCode\":76}"
+    },
+    {
+      "t": 1841,
+      "dir": "recv",
+      "method": "",
+      "id": 52,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 1841,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 51,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1881,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 53,
+      "line": 19,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyO\",\"key\":\"o\",\"windowsVirtualKeyCode\":79,\"nativeVirtualKeyCode\":79}"
+    },
+    {
+      "t": 1882,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 53,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1922,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 54,
+      "line": 19,
+      "text": "{\"type\":\"char\",\"text\":\"o\",\"unmodifiedText\":\"o\",\"code\":\"KeyO\",\"key\":\"o\",\"windowsVirtualKeyCode\":111,\"nativeVirtualKeyCode\":111}"
+    },
+    {
+      "t": 1922,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 54,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 1964,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 55,
+      "line": 19,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyO\",\"key\":\"o\",\"windowsVirtualKeyCode\":79,\"nativeVirtualKeyCode\":79}"
+    },
+    {
+      "t": 1964,
+      "dir": "recv",
+      "method": "",
+      "id": 56,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 1964,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 55,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2004,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 57,
+      "line": 19,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyV\",\"key\":\"v\",\"windowsVirtualKeyCode\":86,\"nativeVirtualKeyCode\":86}"
+    },
+    {
+      "t": 2005,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 57,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2045,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 58,
+      "line": 19,
+      "text": "{\"type\":\"char\",\"text\":\"v\",\"unmodifiedText\":\"v\",\"code\":\"KeyV\",\"key\":\"v\",\"windowsVirtualKeyCode\":118,\"nativeVirtualKeyCode\":118}"
+    },
+    {
+      "t": 2046,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 58,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2087,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 59,
+      "line": 19,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyV\",\"key\":\"v\",\"windowsVirtualKeyCode\":86,\"nativeVirtualKeyCode\":86}"
+    },
+    {
+      "t": 2087,
+      "dir": "recv",
+      "method": "",
+      "id": 60,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 2087,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 59,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2128,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 61,
+      "line": 19,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyE\",\"key\":\"e\",\"windowsVirtualKeyCode\":69,\"nativeVirtualKeyCode\":69}"
+    },
+    {
+      "t": 2128,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 61,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2168,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 62,
+      "line": 19,
+      "text": "{\"type\":\"char\",\"text\":\"e\",\"unmodifiedText\":\"e\",\"code\":\"KeyE\",\"key\":\"e\",\"windowsVirtualKeyCode\":101,\"nativeVirtualKeyCode\":101}"
+    },
+    {
+      "t": 2169,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 62,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2210,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 63,
+      "line": 19,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyE\",\"key\":\"e\",\"windowsVirtualKeyCode\":69,\"nativeVirtualKeyCode\":69}"
+    },
+    {
+      "t": 2211,
+      "dir": "recv",
+      "method": "",
+      "id": 64,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 2211,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 63,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2251,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 65,
+      "line": 19,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyL\",\"key\":\"l\",\"windowsVirtualKeyCode\":76,\"nativeVirtualKeyCode\":76}"
+    },
+    {
+      "t": 2251,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 65,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2292,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 66,
+      "line": 19,
+      "text": "{\"type\":\"char\",\"text\":\"l\",\"unmodifiedText\":\"l\",\"code\":\"KeyL\",\"key\":\"l\",\"windowsVirtualKeyCode\":108,\"nativeVirtualKeyCode\":108}"
+    },
+    {
+      "t": 2292,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 66,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2334,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 67,
+      "line": 19,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyL\",\"key\":\"l\",\"windowsVirtualKeyCode\":76,\"nativeVirtualKeyCode\":76}"
+    },
+    {
+      "t": 2334,
+      "dir": "recv",
+      "method": "",
+      "id": 68,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 2334,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 67,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2375,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 69,
+      "line": 19,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyA\",\"key\":\"a\",\"windowsVirtualKeyCode\":65,\"nativeVirtualKeyCode\":65}"
+    },
+    {
+      "t": 2375,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 69,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2415,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 70,
+      "line": 19,
+      "text": "{\"type\":\"char\",\"text\":\"a\",\"unmodifiedText\":\"a\",\"code\":\"KeyA\",\"key\":\"a\",\"windowsVirtualKeyCode\":97,\"nativeVirtualKeyCode\":97}"
+    },
+    {
+      "t": 2416,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 70,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2457,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 71,
+      "line": 19,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyA\",\"key\":\"a\",\"windowsVirtualKeyCode\":65,\"nativeVirtualKeyCode\":65}"
+    },
+    {
+      "t": 2458,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 71,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2458,
+      "dir": "recv",
+      "method": "",
+      "id": 72,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 2498,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 73,
+      "line": 19,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyC\",\"key\":\"c\",\"windowsVirtualKeyCode\":67,\"nativeVirtualKeyCode\":67}"
+    },
+    {
+      "t": 2498,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 73,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2538,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 74,
+      "line": 19,
+      "text": "{\"type\":\"char\",\"text\":\"c\",\"unmodifiedText\":\"c\",\"code\":\"KeyC\",\"key\":\"c\",\"windowsVirtualKeyCode\":99,\"nativeVirtualKeyCode\":99}"
+    },
+    {
+      "t": 2539,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 74,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2580,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 75,
+      "line": 19,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyC\",\"key\":\"c\",\"windowsVirtualKeyCode\":67,\"nativeVirtualKeyCode\":67}"
+    },
+    {
+      "t": 2580,
+      "dir": "recv",
+      "method": "",
+      "id": 76,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 2580,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 75,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2620,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 77,
+      "line": 19,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyE\",\"key\":\"e\",\"windowsVirtualKeyCode\":69,\"nativeVirtualKeyCode\":69}"
+    },
+    {
+      "t": 2620,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 77,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2661,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 78,
+      "line": 19,
+      "text": "{\"type\":\"char\",\"text\":\"e\",\"unmodifiedText\":\"e\",\"code\":\"KeyE\",\"key\":\"e\",\"windowsVirtualKeyCode\":101,\"nativeVirtualKeyCode\":101}"
+    },
+    {
+      "t": 2661,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 78,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 2703,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 79,
+      "line": 19,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyE\",\"key\":\"e\",\"windowsVirtualKeyCode\":69,\"nativeVirtualKeyCode\":69}"
+    },
+    {
+      "t": 2703,
+      "dir": "recv",
+      "method": "",
+      "id": 80,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 2703,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 79,
+      "line": 19,
+      "text": ""
+    },
+    {
+      "t": 3304,
+      "dir": "send",
+      "method": "DOM.querySelector",
+      "id": 81,
+      "line": 22,
+      "text": "{\"nodeId\":34,\"selector\":\"#email\"}"
+    },
+    {
+      "t": 3304,
+      "dir": "recv",
+      "method": "",
+      "id": 82,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 3304,
+      "dir": "recv",
+      "method": "DOM.querySelector",
+      "id": 81,
+      "line": 22,
+      "text": "{\"nodeId\":52}"
+    },
+    {
+      "t": 3305,
+      "dir": "send",
+      "method": "DOM.getBoxModel",
+      "id": 83,
+      "line": 22,
+      "text": "{\"nodeId\":52}"
+    },
+    {
+      "t": 3305,
+      "dir": "recv",
+      "method": "DOM.getBoxModel",
+      "id": 83,
+      "line": 22,
+      "text": "{\"model\":{\"content\":[211,276.109375,749,276.109375,749,303.109375,211,303.109375],\"padding\":[201,268.109375,759,268.109375,759,311.109375,201,311.109375],\"border\":[200,267.109375,760,267.109375,760,312.109375,200,312.109375],\"margin\":[200,267.109375,760,267.109375,760,312.109375,200,312.109375],\"wid…"
+    },
+    {
+      "t": 3305,
+      "dir": "send",
+      "method": "DOM.resolveNode",
+      "id": 84,
+      "line": 22,
+      "text": "{\"nodeId\":52}"
+    },
+    {
+      "t": 3305,
+      "dir": "recv",
+      "method": "DOM.resolveNode",
+      "id": 84,
+      "line": 22,
+      "text": "{\"object\":{\"type\":\"object\",\"subtype\":\"node\",\"className\":\"HTMLInputElement\",\"description\":\"input#email\",\"objectId\":\"-2107738419379296331.2.2\"}}"
+    },
+    {
+      "t": 3305,
+      "dir": "send",
+      "method": "Runtime.callFunctionOn",
+      "id": 85,
+      "line": 22,
+      "text": "{\"functionDeclaration\":\"function visible() {\\n    return Boolean(this.offsetWidth || this.offsetHeight || this.getClientRects().length);\\n}\\n\",\"objectId\":\"-2107738419379296331.2.2\",\"silent\":true,\"returnByValue\":true}"
+    },
+    {
+      "t": 3306,
+      "dir": "recv",
+      "method": "Runtime.callFunctionOn",
+      "id": 85,
+      "line": 22,
+      "text": "{\"result\":{\"type\":\"boolean\",\"value\":true}}"
+    },
+    {
+      "t": 3306,
+      "dir": "send",
+      "method": "Runtime.releaseObject",
+      "id": 86,
+      "line": 22,
+      "text": "{\"objectId\":\"-2107738419379296331.2.2\"}"
+    },
+    {
+      "t": 3306,
+      "dir": "recv",
+      "method": "Runtime.releaseObject",
+      "id": 86,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3306,
+      "dir": "send",
+      "method": "DOM.focus",
+      "id": 87,
+      "line": 22,
+      "text": "{\"nodeId\":52}"
+    },
+    {
+      "t": 3306,
+      "dir": "recv",
+      "method": "DOM.focus",
+      "id": 87,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3347,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 88,
+      "line": 22,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyA\",\"key\":\"a\",\"windowsVirtualKeyCode\":65,\"nativeVirtualKeyCode\":65}"
+    },
+    {
+      "t": 3347,
+      "dir": "recv",
+      "method": "",
+      "id": 89,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 3348,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 88,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3388,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 90,
+      "line": 22,
+      "text": "{\"type\":\"char\",\"text\":\"a\",\"unmodifiedText\":\"a\",\"code\":\"KeyA\",\"key\":\"a\",\"windowsVirtualKeyCode\":97,\"nativeVirtualKeyCode\":97}"
+    },
+    {
+      "t": 3388,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 90,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3429,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 91,
+      "line": 22,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyA\",\"key\":\"a\",\"windowsVirtualKeyCode\":65,\"nativeVirtualKeyCode\":65}"
+    },
+    {
+      "t": 3430,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 91,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3430,
+      "dir": "recv",
+      "method": "",
+      "id": 92,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 3470,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 93,
+      "line": 22,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyD\",\"key\":\"d\",\"windowsVirtualKeyCode\":68,\"nativeVirtualKeyCode\":68}"
+    },
+    {
+      "t": 3470,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 93,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3511,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 94,
+      "line": 22,
+      "text": "{\"type\":\"char\",\"text\":\"d\",\"unmodifiedText\":\"d\",\"code\":\"KeyD\",\"key\":\"d\",\"windowsVirtualKeyCode\":100,\"nativeVirtualKeyCode\":100}"
+    },
+    {
+      "t": 3512,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 94,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3553,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 95,
+      "line": 22,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyD\",\"key\":\"d\",\"windowsVirtualKeyCode\":68,\"nativeVirtualKeyCode\":68}"
+    },
+    {
+      "t": 3553,
+      "dir": "recv",
+      "method": "",
+      "id": 96,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 3553,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 95,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3593,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 97,
+      "line": 22,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyA\",\"key\":\"a\",\"windowsVirtualKeyCode\":65,\"nativeVirtualKeyCode\":65}"
+    },
+    {
+      "t": 3593,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 97,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3634,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 98,
+      "line": 22,
+      "text": "{\"type\":\"char\",\"text\":\"a\",\"unmodifiedText\":\"a\",\"code\":\"KeyA\",\"key\":\"a\",\"windowsVirtualKeyCode\":97,\"nativeVirtualKeyCode\":97}"
+    },
+    {
+      "t": 3635,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 98,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3675,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 99,
+      "line": 22,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyA\",\"key\":\"a\",\"windowsVirtualKeyCode\":65,\"nativeVirtualKeyCode\":65}"
+    },
+    {
+      "t": 3676,
+      "dir": "recv",
+      "method": "",
+      "id": 100,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 3676,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 99,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3716,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 101,
+      "line": 22,
+      "text": "{\"type\":\"keyDown\",\"modifiers\":8,\"code\":\"Digit2\",\"key\":\"@\",\"windowsVirtualKeyCode\":50,\"nativeVirtualKeyCode\":50}"
+    },
+    {
+      "t": 3716,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 101,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3758,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 102,
+      "line": 22,
+      "text": "{\"type\":\"char\",\"modifiers\":8,\"text\":\"@\",\"unmodifiedText\":\"2\",\"code\":\"Digit2\",\"key\":\"@\",\"windowsVirtualKeyCode\":64,\"nativeVirtualKeyCode\":64}"
+    },
+    {
+      "t": 3758,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 102,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3799,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 103,
+      "line": 22,
+      "text": "{\"type\":\"keyUp\",\"modifiers\":8,\"code\":\"Digit2\",\"key\":\"@\",\"windowsVirtualKeyCode\":50,\"nativeVirtualKeyCode\":50}"
+    },
+    {
+      "t": 3799,
+      "dir": "recv",
+      "method": "",
+      "id": 104,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 3799,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 103,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3839,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 105,
+      "line": 22,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyE\",\"key\":\"e\",\"windowsVirtualKeyCode\":69,\"nativeVirtualKeyCode\":69}"
+    },
+    {
+      "t": 3839,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 105,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3880,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 106,
+      "line": 22,
+      "text": "{\"type\":\"char\",\"text\":\"e\",\"unmodifiedText\":\"e\",\"code\":\"KeyE\",\"key\":\"e\",\"windowsVirtualKeyCode\":101,\"nativeVirtualKeyCode\":101}"
+    },
+    {
+      "t": 3881,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 106,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3922,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 107,
+      "line": 22,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyE\",\"key\":\"e\",\"windowsVirtualKeyCode\":69,\"nativeVirtualKeyCode\":69}"
+    },
+    {
+      "t": 3922,
+      "dir": "recv",
+      "method": "",
+      "id": 108,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 3923,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 107,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 3963,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 109,
+      "line": 22,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyX\",\"key\":\"x\",\"windowsVirtualKeyCode\":88,\"nativeVirtualKeyCode\":88}"
+    },
+    {
+      "t": 3963,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 109,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4004,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 110,
+      "line": 22,
+      "text": "{\"type\":\"char\",\"text\":\"x\",\"unmodifiedText\":\"x\",\"code\":\"KeyX\",\"key\":\"x\",\"windowsVirtualKeyCode\":120,\"nativeVirtualKeyCode\":120}"
+    },
+    {
+      "t": 4005,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 110,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4045,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 111,
+      "line": 22,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyX\",\"key\":\"x\",\"windowsVirtualKeyCode\":88,\"nativeVirtualKeyCode\":88}"
+    },
+    {
+      "t": 4046,
+      "dir": "recv",
+      "method": "",
+      "id": 112,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 4046,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 111,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4087,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 113,
+      "line": 22,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyA\",\"key\":\"a\",\"windowsVirtualKeyCode\":65,\"nativeVirtualKeyCode\":65}"
+    },
+    {
+      "t": 4087,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 113,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4128,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 114,
+      "line": 22,
+      "text": "{\"type\":\"char\",\"text\":\"a\",\"unmodifiedText\":\"a\",\"code\":\"KeyA\",\"key\":\"a\",\"windowsVirtualKeyCode\":97,\"nativeVirtualKeyCode\":97}"
+    },
+    {
+      "t": 4128,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 114,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4169,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 115,
+      "line": 22,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyA\",\"key\":\"a\",\"windowsVirtualKeyCode\":65,\"nativeVirtualKeyCode\":65}"
+    },
+    {
+      "t": 4169,
+      "dir": "recv",
+      "method": "",
+      "id": 116,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 4169,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 115,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4210,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 117,
+      "line": 22,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyM\",\"key\":\"m\",\"windowsVirtualKeyCode\":77,\"nativeVirtualKeyCode\":77}"
+    },
+    {
+      "t": 4210,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 117,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4251,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 118,
+      "line": 22,
+      "text": "{\"type\":\"char\",\"text\":\"m\",\"unmodifiedText\":\"m\",\"code\":\"KeyM\",\"key\":\"m\",\"windowsVirtualKeyCode\":109,\"nativeVirtualKeyCode\":109}"
+    },
+    {
+      "t": 4253,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 118,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4294,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 119,
+      "line": 22,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyM\",\"key\":\"m\",\"windowsVirtualKeyCode\":77,\"nativeVirtualKeyCode\":77}"
+    },
+    {
+      "t": 4294,
+      "dir": "recv",
+      "method": "",
+      "id": 120,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 4294,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 119,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4335,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 121,
+      "line": 22,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyP\",\"key\":\"p\",\"windowsVirtualKeyCode\":80,\"nativeVirtualKeyCode\":80}"
+    },
+    {
+      "t": 4336,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 121,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4376,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 122,
+      "line": 22,
+      "text": "{\"type\":\"char\",\"text\":\"p\",\"unmodifiedText\":\"p\",\"code\":\"KeyP\",\"key\":\"p\",\"windowsVirtualKeyCode\":112,\"nativeVirtualKeyCode\":112}"
+    },
+    {
+      "t": 4377,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 122,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4418,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 123,
+      "line": 22,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyP\",\"key\":\"p\",\"windowsVirtualKeyCode\":80,\"nativeVirtualKeyCode\":80}"
+    },
+    {
+      "t": 4418,
+      "dir": "recv",
+      "method": "",
+      "id": 124,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 4418,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 123,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4459,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 125,
+      "line": 22,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyL\",\"key\":\"l\",\"windowsVirtualKeyCode\":76,\"nativeVirtualKeyCode\":76}"
+    },
+    {
+      "t": 4459,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 125,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4500,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 126,
+      "line": 22,
+      "text": "{\"type\":\"char\",\"text\":\"l\",\"unmodifiedText\":\"l\",\"code\":\"KeyL\",\"key\":\"l\",\"windowsVirtualKeyCode\":108,\"nativeVirtualKeyCode\":108}"
+    },
+    {
+      "t": 4501,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 126,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4542,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 127,
+      "line": 22,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyL\",\"key\":\"l\",\"windowsVirtualKeyCode\":76,\"nativeVirtualKeyCode\":76}"
+    },
+    {
+      "t": 4542,
+      "dir": "recv",
+      "method": "",
+      "id": 128,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 4543,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 127,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4584,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 129,
+      "line": 22,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyE\",\"key\":\"e\",\"windowsVirtualKeyCode\":69,\"nativeVirtualKeyCode\":69}"
+    },
+    {
+      "t": 4584,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 129,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4625,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 130,
+      "line": 22,
+      "text": "{\"type\":\"char\",\"text\":\"e\",\"unmodifiedText\":\"e\",\"code\":\"KeyE\",\"key\":\"e\",\"windowsVirtualKeyCode\":101,\"nativeVirtualKeyCode\":101}"
+    },
+    {
+      "t": 4625,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 130,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4666,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 131,
+      "line": 22,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyE\",\"key\":\"e\",\"windowsVirtualKeyCode\":69,\"nativeVirtualKeyCode\":69}"
+    },
+    {
+      "t": 4666,
+      "dir": "recv",
+      "method": "",
+      "id": 132,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 4667,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 131,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4708,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 133,
+      "line": 22,
+      "text": "{\"type\":\"keyDown\",\"code\":\"Period\",\"key\":\".\",\"windowsVirtualKeyCode\":190,\"nativeVirtualKeyCode\":190}"
+    },
+    {
+      "t": 4708,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 133,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4748,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 134,
+      "line": 22,
+      "text": "{\"type\":\"char\",\"text\":\".\",\"unmodifiedText\":\".\",\"code\":\"Period\",\"key\":\".\",\"windowsVirtualKeyCode\":46,\"nativeVirtualKeyCode\":46}"
+    },
+    {
+      "t": 4749,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 134,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4789,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 135,
+      "line": 22,
+      "text": "{\"type\":\"keyUp\",\"code\":\"Period\",\"key\":\".\",\"windowsVirtualKeyCode\":190,\"nativeVirtualKeyCode\":190}"
+    },
+    {
+      "t": 4789,
+      "dir": "recv",
+      "method": "",
+      "id": 136,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 4789,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 135,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4830,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 137,
+      "line": 22,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyC\",\"key\":\"c\",\"windowsVirtualKeyCode\":67,\"nativeVirtualKeyCode\":67}"
+    },
+    {
+      "t": 4831,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 137,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4871,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 138,
+      "line": 22,
+      "text": "{\"type\":\"char\",\"text\":\"c\",\"unmodifiedText\":\"c\",\"code\":\"KeyC\",\"key\":\"c\",\"windowsVirtualKeyCode\":99,\"nativeVirtualKeyCode\":99}"
+    },
+    {
+      "t": 4871,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 138,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4912,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 139,
+      "line": 22,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyC\",\"key\":\"c\",\"windowsVirtualKeyCode\":67,\"nativeVirtualKeyCode\":67}"
+    },
+    {
+      "t": 4912,
+      "dir": "recv",
+      "method": "",
+      "id": 140,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 4912,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 139,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4953,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 141,
+      "line": 22,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyO\",\"key\":\"o\",\"windowsVirtualKeyCode\":79,\"nativeVirtualKeyCode\":79}"
+    },
+    {
+      "t": 4953,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 141,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 4994,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 142,
+      "line": 22,
+      "text": "{\"type\":\"char\",\"text\":\"o\",\"unmodifiedText\":\"o\",\"code\":\"KeyO\",\"key\":\"o\",\"windowsVirtualKeyCode\":111,\"nativeVirtualKeyCode\":111}"
+    },
+    {
+      "t": 4995,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 142,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 5035,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 143,
+      "line": 22,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyO\",\"key\":\"o\",\"windowsVirtualKeyCode\":79,\"nativeVirtualKeyCode\":79}"
+    },
+    {
+      "t": 5035,
+      "dir": "recv",
+      "method": "",
+      "id": 144,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 5035,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 143,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 5077,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 145,
+      "line": 22,
+      "text": "{\"type\":\"keyDown\",\"code\":\"KeyM\",\"key\":\"m\",\"windowsVirtualKeyCode\":77,\"nativeVirtualKeyCode\":77}"
+    },
+    {
+      "t": 5077,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 145,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 5117,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 146,
+      "line": 22,
+      "text": "{\"type\":\"char\",\"text\":\"m\",\"unmodifiedText\":\"m\",\"code\":\"KeyM\",\"key\":\"m\",\"windowsVirtualKeyCode\":109,\"nativeVirtualKeyCode\":109}"
+    },
+    {
+      "t": 5118,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 146,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 5159,
+      "dir": "send",
+      "method": "Input.dispatchKeyEvent",
+      "id": 147,
+      "line": 22,
+      "text": "{\"type\":\"keyUp\",\"code\":\"KeyM\",\"key\":\"m\",\"windowsVirtualKeyCode\":77,\"nativeVirtualKeyCode\":77}"
+    },
+    {
+      "t": 5159,
+      "dir": "recv",
+      "method": "",
+      "id": 148,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 5159,
+      "dir": "recv",
+      "method": "Input.dispatchKeyEvent",
+      "id": 147,
+      "line": 22,
+      "text": ""
+    },
+    {
+      "t": 5628,
+      "dir": "recv",
+      "method": "Page.lifecycleEvent",
+      "line": 28,
+      "text": "{\"frameId\":\"326660D7AF01EAC3D73E71BD4161342C\",\"loaderId\":\"DB4C74D4B782AA6749FAB682A7F9248B\",\"name\":\"InteractiveTime\",\"timestamp\":151863.245732}"
+    },
+    {
+      "t": 5760,
+      "dir": "send",
+      "method": "DOM.querySelector",
+      "id": 149,
+      "line": 28,
+      "text": "{\"nodeId\":34,\"selector\":\"#plan\"}"
+    },
+    {
+      "t": 5760,
+      "dir": "recv",
+      "method": "",
+      "id": 150,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 5760,
+      "dir": "recv",
+      "method": "DOM.querySelector",
+      "id": 149,
+      "line": 28,
+      "text": "{\"nodeId\":56}"
+    },
+    {
+      "t": 5761,
+      "dir": "send",
+      "method": "DOM.resolveNode",
+      "id": 151,
+      "line": 28,
+      "text": "{\"nodeId\":56}"
+    },
+    {
+      "t": 5761,
+      "dir": "recv",
+      "method": "DOM.resolveNode",
+      "id": 151,
+      "line": 28,
+      "text": "{\"object\":{\"type\":\"object\",\"subtype\":\"node\",\"className\":\"HTMLSelectElement\",\"description\":\"select#plan\",\"objectId\":\"-2107738419379296331.2.3\"}}"
+    },
+    {
+      "t": 5761,
+      "dir": "send",
+      "method": "Runtime.callFunctionOn",
+      "id": 152,
+      "line": 28,
+      "text": "{\"functionDeclaration\":\"function setAttribute(n, v) {\\n    this[n] = v;\\n    if (n === 'value') {\\n        this.dispatchEvent(new Event('input', {bubbles: true}));\\n        this.dispatchEvent(new Event('change', {bubbles: true}));\\n    }\\n    return this[n];\\n}\\n\",\"objectId\":\"-2107738419379296331.2.…"
+    },
+    {
+      "t": 5761,
+      "dir": "recv",
+      "method": "Runtime.callFunctionOn",
+      "id": 152,
+      "line": 28,
+      "text": "{\"result\":{\"type\":\"string\",\"value\":\"pro\"}}"
+    },
+    {
+      "t": 5762,
+      "dir": "send",
+      "method": "Runtime.releaseObject",
+      "id": 153,
+      "line": 28,
+      "text": "{\"objectId\":\"-2107738419379296331.2.3\"}"
+    },
+    {
+      "t": 5762,
+      "dir": "recv",
+      "method": "Runtime.releaseObject",
+      "id": 153,
+      "line": 28,
+      "text": ""
+    },
+    {
+      "t": 6362,
+      "dir": "send",
+      "method": "DOM.querySelector",
+      "id": 154,
+      "line": 33,
+      "text": "{\"nodeId\":34,\"selector\":\"#terms\"}"
+    },
+    {
+      "t": 6363,
+      "dir": "recv",
+      "method": "",
+      "id": 155,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 6363,
+      "dir": "recv",
+      "method": "",
+      "id": 156,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 6363,
+      "dir": "recv",
+      "method": "DOM.setChildNodes",
+      "line": 33,
+      "text": "{\"parentId\":64,\"nodes\":[{\"nodeId\":67,\"parentId\":64,\"backendNodeId\":6,\"nodeType\":1,\"nodeName\":\"INPUT\",\"localName\":\"input\",\"nodeValue\":\"\",\"childNodeCount\":0,\"attributes\":[\"id\",\"terms\",\"type\",\"checkbox\",\"name\",\"terms\"]},{\"nodeId\":68,\"parentId\":64,\"backendNodeId\":39,\"nodeType\":3,\"nodeName\":\"#text\",\"loca…"
+    },
+    {
+      "t": 6363,
+      "dir": "recv",
+      "method": "DOM.querySelector",
+      "id": 154,
+      "line": 33,
+      "text": "{\"nodeId\":67}"
+    },
+    {
+      "t": 6368,
+      "dir": "send",
+      "method": "DOM.querySelector",
+      "id": 157,
+      "line": 33,
+      "text": "{\"nodeId\":34,\"selector\":\"#terms\"}"
+    },
+    {
+      "t": 6369,
+      "dir": "recv",
+      "method": "DOM.querySelector",
+      "id": 157,
+      "line": 33,
+      "text": "{\"nodeId\":67}"
+    },
+    {
+      "t": 6369,
+      "dir": "send",
+      "method": "DOM.getBoxModel",
+      "id": 158,
+      "line": 33,
+      "text": "{\"nodeId\":67}"
+    },
+    {
+      "t": 6369,
+      "dir": "recv",
+      "method": "DOM.getBoxModel",
+      "id": 158,
+      "line": 33,
+      "text": "{\"model\":{\"content\":[204,422.109375,217,422.109375,217,435.109375,204,435.109375],\"padding\":[204,422.109375,217,422.109375,217,435.109375,204,435.109375],\"border\":[204,422.109375,217,422.109375,217,435.109375,204,435.109375],\"margin\":[200,419.109375,220,419.109375,220,438.109375,200,438.109375],\"wid…"
+    },
+    {
+      "t": 6369,
+      "dir": "send",
+      "method": "DOM.resolveNode",
+      "id": 159,
+      "line": 33,
+      "text": "{\"nodeId\":67}"
+    },
+    {
+      "t": 6370,
+      "dir": "recv",
+      "method": "DOM.resolveNode",
+      "id": 159,
+      "line": 33,
+      "text": "{\"object\":{\"type\":\"object\",\"subtype\":\"node\",\"className\":\"HTMLInputElement\",\"description\":\"input#terms\",\"objectId\":\"-2107738419379296331.2.4\"}}"
+    },
+    {
+      "t": 6370,
+      "dir": "send",
+      "method": "Runtime.callFunctionOn",
+      "id": 160,
+      "line": 33,
+      "text": "{\"functionDeclaration\":\"function visible() {\\n    return Boolean(this.offsetWidth || this.offsetHeight || this.getClientRects().length);\\n}\\n\",\"objectId\":\"-2107738419379296331.2.4\",\"silent\":true,\"returnByValue\":true}"
+    },
+    {
+      "t": 6370,
+      "dir": "recv",
+      "method": "Runtime.callFunctionOn",
+      "id": 160,
+      "line": 33,
+      "text": "{\"result\":{\"type\":\"boolean\",\"value\":true}}"
+    },
+    {
+      "t": 6370,
+      "dir": "send",
+      "method": "Runtime.releaseObject",
+      "id": 161,
+      "line": 33,
+      "text": "{\"objectId\":\"-2107738419379296331.2.4\"}"
+    },
+    {
+      "t": 6370,
+      "dir": "recv",
+      "method": "Runtime.releaseObject",
+      "id": 161,
+      "line": 33,
+      "text": ""
+    },
+    {
+      "t": 6370,
+      "dir": "send",
+      "method": "DOM.scrollIntoViewIfNeeded",
+      "id": 162,
+      "line": 33,
+      "text": "{\"nodeId\":67}"
+    },
+    {
+      "t": 6371,
+      "dir": "recv",
+      "method": "DOM.scrollIntoViewIfNeeded",
+      "id": 162,
+      "line": 33,
+      "text": ""
+    },
+    {
+      "t": 6371,
+      "dir": "send",
+      "method": "DOM.getContentQuads",
+      "id": 163,
+      "line": 33,
+      "text": "{\"nodeId\":67}"
+    },
+    {
+      "t": 6371,
+      "dir": "recv",
+      "method": "DOM.getContentQuads",
+      "id": 163,
+      "line": 33,
+      "text": "{\"quads\":[[204,422.109375,217,422.109375,217,435.109375,204,435.109375]]}"
+    },
+    {
+      "t": 6412,
+      "dir": "send",
+      "method": "Input.dispatchMouseEvent",
+      "id": 164,
+      "line": 33,
+      "text": "{\"type\":\"mousePressed\",\"x\":210.5,\"y\":428.609375,\"button\":\"left\",\"clickCount\":1}"
+    },
+    {
+      "t": 6413,
+      "dir": "recv",
+      "method": "Input.dispatchMouseEvent",
+      "id": 164,
+      "line": 33,
+      "text": ""
+    },
+    {
+      "t": 6454,
+      "dir": "send",
+      "method": "Input.dispatchMouseEvent",
+      "id": 165,
+      "line": 33,
+      "text": "{\"type\":\"mouseReleased\",\"x\":210.5,\"y\":428.609375,\"button\":\"left\",\"clickCount\":1}"
+    },
+    {
+      "t": 6454,
+      "dir": "recv",
+      "method": "",
+      "id": 166,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 6454,
+      "dir": "recv",
+      "method": "Input.dispatchMouseEvent",
+      "id": 165,
+      "line": 33,
+      "text": ""
+    },
+    {
+      "t": 7055,
+      "dir": "send",
+      "method": "DOM.querySelector",
+      "id": 167,
+      "line": 40,
+      "text": "{\"nodeId\":34,\"selector\":\"button[type=\\\"submit\\\"]\"}"
+    },
+    {
+      "t": 7056,
+      "dir": "recv",
+      "method": "",
+      "id": 168,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 7056,
+      "dir": "recv",
+      "method": "DOM.querySelector",
+      "id": 167,
+      "line": 40,
+      "text": "{\"nodeId\":65}"
+    },
+    {
+      "t": 7056,
+      "dir": "send",
+      "method": "DOM.getBoxModel",
+      "id": 169,
+      "line": 40,
+      "text": "{\"nodeId\":65}"
+    },
+    {
+      "t": 7056,
+      "dir": "recv",
+      "method": "DOM.getBoxModel",
+      "id": 169,
+      "line": 40,
+      "text": "{\"model\":{\"content\":[222,476.109375,285.59375,476.109375,285.59375,503.109375,222,503.109375],\"padding\":[200,466.109375,307.59375,466.109375,307.59375,513.109375,200,513.109375],\"border\":[200,466.109375,307.59375,466.109375,307.59375,513.109375,200,513.109375],\"margin\":[200,446.109375,307.59375,446.…"
+    },
+    {
+      "t": 7057,
+      "dir": "send",
+      "method": "DOM.resolveNode",
+      "id": 170,
+      "line": 40,
+      "text": "{\"nodeId\":65}"
+    },
+    {
+      "t": 7057,
+      "dir": "recv",
+      "method": "DOM.resolveNode",
+      "id": 170,
+      "line": 40,
+      "text": "{\"object\":{\"type\":\"object\",\"subtype\":\"node\",\"className\":\"HTMLButtonElement\",\"description\":\"button\",\"objectId\":\"-2107738419379296331.2.5\"}}"
+    },
+    {
+      "t": 7057,
+      "dir": "send",
+      "method": "Runtime.callFunctionOn",
+      "id": 171,
+      "line": 40,
+      "text": "{\"functionDeclaration\":\"function visible() {\\n    return Boolean(this.offsetWidth || this.offsetHeight || this.getClientRects().length);\\n}\\n\",\"objectId\":\"-2107738419379296331.2.5\",\"silent\":true,\"returnByValue\":true}"
+    },
+    {
+      "t": 7058,
+      "dir": "recv",
+      "method": "Runtime.callFunctionOn",
+      "id": 171,
+      "line": 40,
+      "text": "{\"result\":{\"type\":\"boolean\",\"value\":true}}"
+    },
+    {
+      "t": 7058,
+      "dir": "send",
+      "method": "Runtime.releaseObject",
+      "id": 172,
+      "line": 40,
+      "text": "{\"objectId\":\"-2107738419379296331.2.5\"}"
+    },
+    {
+      "t": 7058,
+      "dir": "recv",
+      "method": "Runtime.releaseObject",
+      "id": 172,
+      "line": 40,
+      "text": ""
+    },
+    {
+      "t": 7058,
+      "dir": "send",
+      "method": "DOM.scrollIntoViewIfNeeded",
+      "id": 173,
+      "line": 40,
+      "text": "{\"nodeId\":65}"
+    },
+    {
+      "t": 7058,
+      "dir": "recv",
+      "method": "DOM.scrollIntoViewIfNeeded",
+      "id": 173,
+      "line": 40,
+      "text": ""
+    },
+    {
+      "t": 7058,
+      "dir": "send",
+      "method": "DOM.getContentQuads",
+      "id": 174,
+      "line": 40,
+      "text": "{\"nodeId\":65}"
+    },
+    {
+      "t": 7058,
+      "dir": "recv",
+      "method": "DOM.getContentQuads",
+      "id": 174,
+      "line": 40,
+      "text": "{\"quads\":[[200,466.109375,307.59375,466.109375,307.59375,513.109375,200,513.109375]]}"
+    },
+    {
+      "t": 7099,
+      "dir": "send",
+      "method": "Input.dispatchMouseEvent",
+      "id": 175,
+      "line": 40,
+      "text": "{\"type\":\"mousePressed\",\"x\":253.796875,\"y\":489.609375,\"button\":\"left\",\"clickCount\":1}"
+    },
+    {
+      "t": 7099,
+      "dir": "recv",
+      "method": "Input.dispatchMouseEvent",
+      "id": 175,
+      "line": 40,
+      "text": ""
+    },
+    {
+      "t": 7140,
+      "dir": "send",
+      "method": "Input.dispatchMouseEvent",
+      "id": 176,
+      "line": 40,
+      "text": "{\"type\":\"mouseReleased\",\"x\":253.796875,\"y\":489.609375,\"button\":\"left\",\"clickCount\":1}"
+    },
+    {
+      "t": 7140,
+      "dir": "recv",
+      "method": "",
+      "id": 177,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 7147,
+      "dir": "recv",
+      "method": "Input.dispatchMouseEvent",
+      "id": 176,
+      "line": 40,
+      "text": ""
+    },
+    {
+      "t": 7147,
+      "dir": "recv",
+      "method": "DOM.childNodeCountUpdated",
+      "line": 40,
+      "text": "{\"nodeId\":45,\"childNodeCount\":1}"
+    },
+    {
+      "t": 7147,
+      "dir": "recv",
+      "method": "DOM.attributeRemoved",
+      "line": 40,
+      "text": "{\"nodeId\":45,\"name\":\"hidden\"}"
+    },
+    {
+      "t": 7749,
+      "dir": "send",
+      "method": "DOM.querySelector",
+      "id": 178,
+      "line": 46,
+      "text": "{\"nodeId\":34,\"selector\":\"#answer\"}"
+    },
+    {
+      "t": 7749,
+      "dir": "recv",
+      "method": "DOM.scrollableFlagUpdated",
+      "line": 46,
+      "text": "{\"nodeId\":34,\"isScrollable\":true}"
+    },
+    {
+      "t": 7749,
+      "dir": "recv",
+      "method": "",
+      "id": 179,
+      "line": 0,
+      "text": ""
+    },
+    {
+      "t": 7749,
+      "dir": "recv",
+      "method": "DOM.querySelector",
+      "id": 178,
+      "line": 46,
+      "text": "{\"nodeId\":45}"
+    },
+    {
+      "t": 7749,
+      "dir": "send",
+      "method": "DOM.getBoxModel",
+      "id": 180,
+      "line": 46,
+      "text": "{\"nodeId\":45}"
+    },
+    {
+      "t": 7749,
+      "dir": "recv",
+      "method": "DOM.getBoxModel",
+      "id": 180,
+      "line": 46,
+      "text": "{\"model\":{\"content\":[214,547.109375,746,547.109375,746,601.109375,214,601.109375],\"padding\":[200,533.109375,760,533.109375,760,615.109375,200,615.109375],\"border\":[200,533.109375,760,533.109375,760,615.109375,200,615.109375],\"margin\":[200,513.109375,760,513.109375,760,633.109375,200,633.109375],\"wid…"
+    },
+    {
+      "t": 7750,
+      "dir": "send",
+      "method": "DOM.resolveNode",
+      "id": 181,
+      "line": 46,
+      "text": "{\"nodeId\":45}"
+    },
+    {
+      "t": 7750,
+      "dir": "recv",
+      "method": "DOM.resolveNode",
+      "id": 181,
+      "line": 46,
+      "text": "{\"object\":{\"type\":\"object\",\"subtype\":\"node\",\"className\":\"HTMLParagraphElement\",\"description\":\"p#answer\",\"objectId\":\"-2107738419379296331.2.6\"}}"
+    },
+    {
+      "t": 7750,
+      "dir": "send",
+      "method": "Runtime.callFunctionOn",
+      "id": 182,
+      "line": 46,
+      "text": "{\"functionDeclaration\":\"function visible() {\\n    return Boolean(this.offsetWidth || this.offsetHeight || this.getClientRects().length);\\n}\\n\",\"objectId\":\"-2107738419379296331.2.6\",\"silent\":true,\"returnByValue\":true}"
+    },
+    {
+      "t": 7750,
+      "dir": "recv",
+      "method": "Runtime.callFunctionOn",
+      "id": 182,
+      "line": 46,
+      "text": "{\"result\":{\"type\":\"boolean\",\"value\":true}}"
+    },
+    {
+      "t": 7751,
+      "dir": "send",
+      "method": "Runtime.releaseObject",
+      "id": 183,
+      "line": 46,
+      "text": "{\"objectId\":\"-2107738419379296331.2.6\"}"
+    },
+    {
+      "t": 7751,
+      "dir": "recv",
+      "method": "Runtime.releaseObject",
+      "id": 183,
+      "line": 46,
+      "text": ""
+    },
+    {
+      "t": 7751,
+      "dir": "send",
+      "method": "DOM.resolveNode",
+      "id": 184,
+      "line": 46,
+      "text": "{\"nodeId\":45}"
+    },
+    {
+      "t": 7751,
+      "dir": "recv",
+      "method": "DOM.resolveNode",
+      "id": 184,
+      "line": 46,
+      "text": "{\"object\":{\"type\":\"object\",\"subtype\":\"node\",\"className\":\"HTMLParagraphElement\",\"description\":\"p#answer\",\"objectId\":\"-2107738419379296331.2.7\"}}"
+    },
+    {
+      "t": 7751,
+      "dir": "send",
+      "method": "Runtime.callFunctionOn",
+      "id": 185,
+      "line": 46,
+      "text": "{\"functionDeclaration\":\"function text() {\\n    // A text node has no layout of its own and no innerText, so use the\\n    // element that holds it.\\n    const el = this.nodeType === 1 ? this : this.parentElement;\\n    if (el \u0026\u0026 (el.offsetWidth || el.offsetHeight || el.getClientRects().length)) {\\n   …"
+    },
+    {
+      "t": 7751,
+      "dir": "recv",
+      "method": "Runtime.callFunctionOn",
+      "id": 185,
+      "line": 46,
+      "text": "{\"result\":{\"type\":\"string\",\"value\":\"Welcome, Ada Lovelace! The pro plan is ready for ada@example.com.\"}}"
+    },
+    {
+      "t": 7751,
+      "dir": "send",
+      "method": "Runtime.releaseObject",
+      "id": 186,
+      "line": 46,
+      "text": "{\"objectId\":\"-2107738419379296331.2.7\"}"
+    },
+    {
+      "t": 7752,
+      "dir": "recv",
+      "method": "Runtime.releaseObject",
+      "id": 186,
+      "line": 46,
+      "text": ""
+    }
+  ],
+  "output": "answer: Welcome, Ada Lovelace! The pro plan is ready for ada@example.com.\n"
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>loading</title>
+    <style>
+      body {
+        font:
+          18px/1.5 system-ui,
+          sans-serif;
+        margin: 0;
+        padding: 48px;
+        background: #f4f7fb;
+        color: #1d2733;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 12px;
+        padding: 32px 40px;
+        box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+      }
+      h1 {
+        margin-top: 0;
+        color: #1a73e8;
+      }
+      #out p {
+        padding: 12px 16px;
+        border-radius: 8px;
+        background: #e8f0fe;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Intercepted</h1>
+      <div id="out">
+        <p id="greeting">Waiting for the greeting.</p>
+        <p id="tracker">The tracker did not run.</p>
+      </div>
+    </main>
+    <script src="/tracker.js"></script>
+    <script>
+      fetch("/api/greeting")
+        .then((res) => res.json())
+        .then((data) => {
+          document.getElementById("greeting").textContent = "The API says: " + data.text;
+          document.title = "done";
+        });
+    </script>
+  </body>
+</html>

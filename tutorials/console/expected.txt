@@ -1,0 +1,5 @@
+log: the page loaded
+info: the button was clicked
+warning: the disk is 91% full
+exception: Uncaught Error: the report is missing
+log: done

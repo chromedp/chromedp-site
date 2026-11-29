@@ -1,0 +1,235 @@
+{
+    "version": "v0.24.1",
+    "programs": [
+        {
+            "name": "click",
+            "summary": "Use a selector to click on an element",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/click"
+        },
+        {
+            "name": "console",
+            "summary": "Read the console of a page and its uncaught exceptions with chromedp.Console",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/console"
+        },
+        {
+            "name": "contexts",
+            "summary": "See the JavaScript contexts that a tab already has, with chromedp.WithListener",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/contexts"
+        },
+        {
+            "name": "cookie",
+            "summary": "Set an HTTP cookie on requests",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/cookie"
+        },
+        {
+            "name": "dialogs",
+            "summary": "Handle the JavaScript dialogs of a page",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/dialogs"
+        },
+        {
+            "name": "distrust",
+            "summary": "Check that a browser rejects the certificates of a compromised certificate authority",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/distrust"
+        },
+        {
+            "name": "download_file",
+            "summary": "Do headless file downloads",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/download_file"
+        },
+        {
+            "name": "download_image",
+            "summary": "Do headless image downloads",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/download_image"
+        },
+        {
+            "name": "dragdrop",
+            "summary": "Drag and drop with the actions DragAndDrop and DragAndDropXY",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/dragdrop"
+        },
+        {
+            "name": "emulate",
+            "summary": "Emulate a specific device such as an iPhone",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/emulate"
+        },
+        {
+            "name": "eval",
+            "summary": "Evaluate JavaScript and retrieve the result",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/eval"
+        },
+        {
+            "name": "eventsiter",
+            "summary": "Listen to the events of a page with iterators",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/eventsiter"
+        },
+        {
+            "name": "exposefunc",
+            "summary": "Call Go functions from a page with chromedp.ExposeFunc",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/exposefunc"
+        },
+        {
+            "name": "extension",
+            "summary": "Install a browser extension, uBlock Origin Lite, into the browser that chromedp starts, and how to show that it blocks the ads of a page",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/extension"
+        },
+        {
+            "name": "fast",
+            "summary": "Measure the speed of the internet connection and show the result in the terminal",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/fast"
+        },
+        {
+            "name": "forecast",
+            "summary": "Render the weather forecast of a city in the terminal",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/forecast"
+        },
+        {
+            "name": "frames",
+            "summary": "Reach elements inside an iframe and inside a shadow root",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/frames"
+        },
+        {
+            "name": "geoip",
+            "summary": "Look up the location of an IP address and show its map in the terminal",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/geoip"
+        },
+        {
+            "name": "har",
+            "summary": "Generate a HAR file from the network events of a page",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/har"
+        },
+        {
+            "name": "headers",
+            "summary": "Add extra HTTP headers to browser requests",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/headers"
+        },
+        {
+            "name": "intercept",
+            "summary": "Block, mock and change the requests of a page with the Fetch domain",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/intercept"
+        },
+        {
+            "name": "keys",
+            "summary": "Send key events to an element",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/keys"
+        },
+        {
+            "name": "latlon",
+            "summary": "Retrieve the latitude and the longitude of a map from the URL of the page with the navigation events of the page",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/latlon"
+        },
+        {
+            "name": "logic",
+            "summary": "Combine actions and Go code in a function that reads a list from a page",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/logic"
+        },
+        {
+            "name": "multi",
+            "summary": "Use headless-shell and a container (Docker, Podman, other)",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/multi"
+        },
+        {
+            "name": "pdf",
+            "summary": "Capture a PDF of a page",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/pdf"
+        },
+        {
+            "name": "pdfoptions",
+            "summary": "Print a page to PDF files with different options of chromedp.PrintToPDF",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/pdfoptions"
+        },
+        {
+            "name": "pdfstream",
+            "summary": "Print a page to a PDF file with a stream",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/pdfstream"
+        },
+        {
+            "name": "popups",
+            "summary": "Work with the popups of a page and with several targets",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/popups"
+        },
+        {
+            "name": "proxy",
+            "summary": "Authenticate to a proxy server that requires authentication",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/proxy"
+        },
+        {
+            "name": "rawcall",
+            "summary": "Send protocol commands that chromedp has no action for",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/rawcall"
+        },
+        {
+            "name": "remote",
+            "summary": "Connect to an existing Chrome DevTools instance using a remote WebSocket URL",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/remote"
+        },
+        {
+            "name": "screencast",
+            "summary": "Record the screen of a page as a series of JPEG images",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/screencast"
+        },
+        {
+            "name": "screenshot",
+            "summary": "Take a screenshot of a specific element and of the entire browser viewport",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/screenshot"
+        },
+        {
+            "name": "selectors",
+            "summary": "Choose the elements of a page with the typed selectors",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/selectors"
+        },
+        {
+            "name": "session",
+            "summary": "Save the state of a session and restore it in another browser",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/session"
+        },
+        {
+            "name": "structeval",
+            "summary": "Evaluate JavaScript into typed Go values",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/structeval"
+        },
+        {
+            "name": "submit",
+            "summary": "Fill out and submit a form",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/submit"
+        },
+        {
+            "name": "subtree",
+            "summary": "Populate and travel a subtree of the DOM",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/subtree"
+        },
+        {
+            "name": "tabs",
+            "summary": "Use several tabs of one browser",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/tabs"
+        },
+        {
+            "name": "termcast",
+            "summary": "Stream the screen of the browser to the terminal with terminal graphics",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/termcast"
+        },
+        {
+            "name": "text",
+            "summary": "Extract text from a specific element",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/text"
+        },
+        {
+            "name": "timeline",
+            "summary": "See the events of a page of every type in the order in which Chrome sent them",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/timeline"
+        },
+        {
+            "name": "upload",
+            "summary": "Upload a file on a form",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/upload"
+        },
+        {
+            "name": "visible",
+            "summary": "Wait until an element is visible",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/visible"
+        },
+        {
+            "name": "workers",
+            "summary": "Run many jobs at the same time in one browser with a pool of goroutines",
+            "url": "https://github.com/chromedp/examples/tree/v0.24.1/workers"
+        }
+    ]
+}

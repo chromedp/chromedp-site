@@ -1,0 +1,4 @@
+card.png: 400 by 240 pixels
+page.png: 960 pixels wide, and taller than the viewport: true
+page.pdf: a PDF file: true
+the files are in chromedp-screenshots

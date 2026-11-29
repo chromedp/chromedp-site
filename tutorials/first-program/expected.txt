@@ -1,0 +1,3 @@
+title: The first page
+heading: Hello from chromedp
+greeting: Hello, Gopher! The button was clicked.

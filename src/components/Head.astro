@@ -1,0 +1,17 @@
+---
+// Starlight's head, with the link to the Markdown twin of the page, for
+// agents, and the script that plays the recordings of a page.
+import Default from "@astrojs/starlight/components/Head.astro";
+
+const path = Astro.url.pathname.replace(/\/$/, "");
+const twin = (path === "" ? "/index" : path) + ".md";
+---
+
+<Default>
+  <slot />
+</Default>
+<link rel="alternate" type="text/markdown" href={twin} title="This page as Markdown" />
+
+<script>
+  import "../scripts/player.ts";
+</script>

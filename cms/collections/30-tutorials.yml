@@ -1,0 +1,9 @@
+# The pages of the group "Tutorials" of the sidebar.
+name: tutorials
+label: Tutorials
+folder: src/content/docs/tutorials
+extension: md
+format: frontmatter
+create: true
+slug: "{{slug}}"
+sortable_fields: [title]

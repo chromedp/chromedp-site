@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>The first page</title>
+    <style>
+      body {
+        font:
+          18px/1.5 system-ui,
+          sans-serif;
+        margin: 0;
+        padding: 48px;
+        background: #f4f7fb;
+        color: #1d2733;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 12px;
+        padding: 32px 40px;
+        box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+      }
+      h1 {
+        margin-top: 0;
+        color: #1a73e8;
+      }
+      button {
+        font: inherit;
+        padding: 10px 22px;
+        border: 0;
+        border-radius: 8px;
+        background: #1a73e8;
+        color: #fff;
+        cursor: pointer;
+      }
+      #greeting {
+        margin-top: 24px;
+        padding: 16px;
+        border-radius: 8px;
+        background: #e6f4ea;
+        color: #137333;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Hello from chromedp</h1>
+      <p>This page runs on your computer. The program reads it and clicks the button.</p>
+      <button id="greet">Say hello</button>
+      <p id="greeting" hidden></p>
+    </main>
+    <script>
+      document.getElementById("greet").addEventListener("click", () => {
+        const p = document.getElementById("greeting");
+        p.textContent = "Hello, Gopher! The button was clicked.";
+        p.hidden = false;
+      });
+    </script>
+  </body>
+</html>
