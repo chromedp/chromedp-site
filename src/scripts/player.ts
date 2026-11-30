@@ -38,6 +38,44 @@ interface Timeline {
   output: string;
 }
 
+// The icons of the buttons, in a box of 24 by 24. They take the color of the
+// text of the button.
+const icons = {
+  play: "M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z",
+  pause:
+    "M7 5h3a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm7 0h3a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z",
+  prev: "M6 5h2v14H6zM19 6.07v11.86a1 1 0 0 1-1.54.84L9.4 12.84a1 1 0 0 1 0-1.68l8.06-5.93A1 1 0 0 1 19 6.07z",
+  next: "M16 5h2v14h-2zM5 6.07v11.86a1 1 0 0 0 1.54.84l8.06-5.93a1 1 0 0 0 0-1.68L6.54 5.23A1 1 0 0 0 5 6.07z",
+};
+
+/** icon returns an SVG element with the path of an icon. */
+function icon(name: keyof typeof icons): SVGSVGElement {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", icons[name]);
+  svg.append(path);
+  return svg;
+}
+
+/** button makes a button with an icon and a label for screen readers. */
+function button(cls: string, name: keyof typeof icons, label: string): HTMLButtonElement {
+  const b = el("button", cls);
+  b.type = "button";
+  b.setAttribute("aria-label", label);
+  b.title = label;
+  b.append(icon(name));
+  return b;
+}
+
+// How far ahead, in milliseconds, the player looks for a frame. Chrome sends
+// the frame of a step just after the first command of the step, so a frame
+// at the time of the step shows the page before the step started.
+const frameLead = 100;
+
 // The most messages that the log of a step shows.
 const maxLog = 60;
 
@@ -85,12 +123,13 @@ class Player {
     this.tl = tl;
     this.base = base;
 
-    this.root = el("div", "cdp-player");
+    // not-content keeps the styles of Starlight for Markdown, such as the
+    // margin between elements, out of the player.
+    this.root = el("div", "cdp-player not-content");
     this.root.tabIndex = 0;
     this.root.setAttribute("role", "group");
     this.root.setAttribute("aria-label", `Recording: ${tl.title}`);
 
-    const panes = el("div", "cdp-player__panes");
     this.code = el("div", "cdp-player__code");
     this.code.setAttribute("aria-label", tl.file);
     const pre = el("pre", "");
@@ -114,18 +153,11 @@ class Player {
     this.screen.height = tl.height;
     this.screen.alt = "";
     shot.append(this.screen);
-    panes.append(this.code, shot);
 
     const bar = el("div", "cdp-player__bar");
-    const prev = el("button", "cdp-player__btn", "⏮");
-    prev.type = "button";
-    prev.setAttribute("aria-label", "The step before");
-    this.play = el("button", "cdp-player__btn cdp-player__play", "▶");
-    this.play.type = "button";
-    this.play.setAttribute("aria-label", "Play");
-    const next = el("button", "cdp-player__btn", "⏭");
-    next.type = "button";
-    next.setAttribute("aria-label", "The next step");
+    const prev = button("cdp-player__btn", "prev", "The step before");
+    this.play = button("cdp-player__btn cdp-player__play", "play", "Play");
+    const next = button("cdp-player__btn", "next", "The next step");
     this.scrub = el("input", "cdp-player__scrub");
     this.scrub.type = "range";
     this.scrub.min = "0";
@@ -157,7 +189,9 @@ class Player {
       " that sent protocol commands. The recorder adds a short pause before each step, so that you can see it."
     );
 
-    this.root.append(panes, bar, this.stepText, details, note);
+    // The page comes first, then the controls and the step, then the code
+    // at the full width, so that its lines are not cut.
+    this.root.append(shot, bar, this.stepText, this.code, details, note);
     const stage = figure.querySelector(".cdp-rec__stage");
     stage?.replaceWith(this.root);
 
@@ -193,16 +227,18 @@ class Player {
     }
     if (this.t >= this.tl.duration) this.seek(0);
     this.playing = true;
-    this.play.textContent = "⏸";
+    this.play.replaceChildren(icon("pause"));
     this.play.setAttribute("aria-label", "Pause");
+    this.play.title = "Pause";
     this.last = performance.now();
     requestAnimationFrame((now) => this.tick(now));
   }
 
   pause(): void {
     this.playing = false;
-    this.play.textContent = "▶";
+    this.play.replaceChildren(icon("play"));
     this.play.setAttribute("aria-label", "Play");
+    this.play.title = "Play";
   }
 
   private tick(now: number): void {
@@ -240,7 +276,7 @@ class Player {
     this.scrub.value = String(Math.round(this.t));
     this.time.textContent = `${(this.t / 1000).toFixed(1)} s of ${(tl.duration / 1000).toFixed(1)} s`;
 
-    const f = Math.max(0, lastAt(tl.frames, this.t));
+    const f = Math.max(0, lastAt(tl.frames, this.t + frameLead));
     const src = this.base + tl.frames[f].file;
     if (!this.screen.src.endsWith(src)) this.screen.src = src;
 

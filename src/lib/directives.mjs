@@ -81,7 +81,8 @@ export function recordingHTML(name, caption, where) {
     `<img class="cdp-rec__poster" src="${base}poster.jpg" width="${tl.width}" height="${tl.height}" ` +
     `alt="The page at the end of the recording: ${escape(label)}" loading="lazy" />` +
     `<button type="button" class="cdp-rec__start" aria-label="Play the recording: ${escape(label)}">` +
-    `<span aria-hidden="true">▶</span> Play the recording</button>` +
+    `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>` +
+    `Play the recording</button>` +
     `</div>` +
     `<figcaption>${escape(label)}. A recording of <code>${escape(tl.file)}</code> in ${escape(tl.browser)}. ` +
     `Step through it to see the line of Go, the page and the protocol messages of each step.</figcaption>` +

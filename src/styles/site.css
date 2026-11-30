@@ -37,6 +37,9 @@
 }
 
 .cdp-rec__start {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   position: absolute;
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
@@ -48,6 +51,12 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+}
+
+.cdp-rec__start svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
 }
 
 .cdp-rec__start:focus-visible {
@@ -70,9 +79,8 @@
   color: var(--sl-color-gray-3);
 }
 
-/* The player: the code of run.go next to the page, then the controls, the
-   step and the protocol messages of the step. On a narrow screen, the code is
-   above the page. */
+/* The player: the page, then the controls and the step, then the code of
+   run.go at the full width, and the protocol messages of the step. */
 .cdp-player {
   border: 1px solid var(--sl-color-gray-5);
   border-radius: 0.5rem;
@@ -85,28 +93,12 @@
   outline-offset: 2px;
 }
 
-.cdp-player__panes {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0.75rem;
-  align-items: start;
-}
-
-@media (max-width: 72rem) {
-  .cdp-player__panes {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .cdp-player__code {
-    max-height: 16rem;
-  }
-}
-
 .cdp-player__code {
   /* The player scrolls the code to the line of the step with offsetTop,
      which needs the code to be the offset parent of its lines. */
   position: relative;
-  max-height: 26rem;
+  margin-top: 0.75rem;
+  max-height: 20rem;
   overflow: auto;
   border-radius: 0.375rem;
   background: var(--sl-color-gray-6);
@@ -115,6 +107,7 @@
 }
 
 .cdp-player__code pre {
+  tab-size: 4;
   margin: 0;
   padding: 0.5rem 0;
   background: none;
@@ -162,20 +155,46 @@
 }
 
 .cdp-player__btn {
-  min-width: 2.5rem;
-  padding: 0.25rem 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
   border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.375rem;
+  border-radius: 999px;
   background: var(--sl-color-gray-6);
   color: var(--sl-color-white);
-  font: inherit;
   cursor: pointer;
 }
 
+.cdp-player__btn svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentColor;
+}
+
+.cdp-player__btn:hover {
+  border-color: var(--sl-color-accent);
+}
+
+.cdp-player__btn:focus-visible {
+  outline: 2px solid var(--sl-color-accent-high);
+  outline-offset: 2px;
+}
+
 .cdp-player__play {
+  width: 2.75rem;
+  height: 2.75rem;
   background: var(--sl-color-accent);
   color: var(--sl-color-black);
   border-color: var(--sl-color-accent);
+}
+
+.cdp-player__play svg {
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
 .cdp-player__scrub {
@@ -190,6 +209,12 @@
 }
 
 .cdp-player__speed {
+  height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.375rem;
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-white);
   font: inherit;
   font-size: var(--sl-text-sm);
 }
