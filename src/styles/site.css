@@ -520,3 +520,27 @@
 .site-title img {
   height: 1.625rem;
 }
+
+/* A page with no table of contents, which is only the home page, keeps the
+   columns of the other pages, so that its content and the search box do not
+   move between pages. On a page with a table of contents, Starlight narrows
+   the main pane by the width of the sidebar at the right, and puts the
+   content at the right of that pane. These rules do the same with no
+   sidebar, and leave its place empty. --__toc-width is a variable of the
+   header of Starlight, which it sets to 0 on a page with no table of
+   contents. */
+@media (min-width: 50rem) {
+  :root:not([data-has-toc]) {
+    --__toc-width: initial;
+  }
+}
+
+@media (min-width: 72rem) {
+  :root[data-has-sidebar]:not([data-has-toc]) .main-pane {
+    --sl-content-margin-inline: auto 0;
+    width: min(
+      calc(100% - var(--sl-sidebar-width)),
+      calc(var(--sl-content-width) + (100% - var(--sl-content-width) - var(--sl-sidebar-width)) / 2)
+    );
+  }
+}

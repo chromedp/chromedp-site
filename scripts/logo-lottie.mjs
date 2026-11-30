@@ -1,8 +1,10 @@
 // Makes public/logo.json, the logo of chromedp as a Lottie animation, from
-// src/assets/logo.svg. The gear turns clockwise, once in 8 seconds, and the
-// mark of Chrome in it turns counterclockwise, once in 12 seconds. The loop
-// lasts 24 seconds, which is 3 turns of the gear and 2 of the mark, so it
-// repeats with no jump. src/scripts/logo.ts plays it on the home page.
+// src/assets/logo.svg. The mark of Chrome turns counterclockwise, once in 12
+// seconds, and the gear around it turns clockwise and slower, once in 18
+// seconds. The motion is slow, so that it does not draw the eye from the
+// page. The loop lasts 36 seconds, which is 3 turns of the mark and 2 of the
+// gear, so it repeats with no jump. src/scripts/logo.ts plays it on the home
+// page.
 // scripts/prepare.mjs runs it before each build.
 //
 //   node scripts/logo-lottie.mjs
@@ -12,10 +14,10 @@ import { fileURLToPath } from "node:url";
 
 const root = new URL("..", import.meta.url);
 const fps = 30;
-const loop = 24; // seconds
+const loop = 36; // seconds
 const frames = fps * loop;
-const gearTurns = 3; // clockwise, in one loop
-const markTurns = 2; // counterclockwise, in one loop
+const gearTurns = 2; // clockwise, in one loop
+const markTurns = 3; // counterclockwise, in one loop
 
 /** color returns a color of the SVG as the RGBA of Lottie. */
 function color(hex) {

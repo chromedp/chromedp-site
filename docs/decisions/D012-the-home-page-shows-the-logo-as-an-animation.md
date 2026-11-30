@@ -14,9 +14,10 @@ the next click starts it again. It has no controls.
   the gear, its hole, the three pieces of the mark and the two circles. So
   the animation is the logo, and a change of the logo changes it. The
   repository does not hold the file.
-- The gear turns once in 8 seconds, and the mark once in 12 seconds. The loop
-  lasts 24 seconds, 3 turns of the gear and 2 of the mark, so it repeats with
-  no jump.
+- The mark turns once in 12 seconds, and the gear, which is slower, once in
+  18 seconds. The maintainer asked for a slow motion, so that the animation
+  does not draw the eye from the page. The loop lasts 36 seconds, 3 turns of
+  the mark and 2 of the gear, so it repeats with no jump.
 - `src/scripts/logo.ts` plays it with `lottie-web`, the light build that
   draws SVG. The page loads `lottie-web` only when it has the logo, so the
   other pages do not load it. The package is part of the build, so the page
