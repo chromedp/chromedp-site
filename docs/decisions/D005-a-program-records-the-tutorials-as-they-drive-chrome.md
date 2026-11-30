@@ -31,7 +31,14 @@ the files of the tutorial stay as a reader sees them. The recorder then:
    `timeline.json` with the steps, the frames and the protocol messages.
 
 A recording has at most 4 MB of frames. A message keeps at most 300 bytes of
-its JSON, and the frames of the screencast are not in the log.
+its JSON, and the frames of the screencast are not in the log. The log holds
+the messages of the tab, and not those of the browser.
+
+The recorder also keeps the title and the address of the tab over time. Chrome
+reports a new address with the event `Target.targetInfoChanged`, and no
+event for a new title, so the recorder asks for both with
+`Target.getTargetInfo` after each frame. These are commands of the browser, so
+they are not in the log.
 
 ## Why
 

@@ -24,6 +24,11 @@ interface Message {
   line: number;
   text: string;
 }
+interface Page {
+  t: number;
+  url: string;
+  title: string;
+}
 interface Timeline {
   title: string;
   file: string;
@@ -32,6 +37,7 @@ interface Timeline {
   height: number;
   duration: number;
   browser: string;
+  pages?: Page[];
   frames: Frame[];
   steps: Step[];
   messages: Message[];
@@ -110,6 +116,8 @@ class Player {
 
   private root: HTMLDivElement;
   private screen: HTMLImageElement;
+  private tabTitle: Element | null = null;
+  private address: Element | null = null;
   private code: HTMLDivElement;
   private lines: HTMLSpanElement[] = [];
   private play: HTMLButtonElement;
@@ -147,12 +155,23 @@ class Player {
         pre.append(line);
       });
     this.code.append(pre);
-    const shot = el("div", "cdp-player__screen");
     this.screen = el("img", "");
     this.screen.width = tl.width;
     this.screen.height = tl.height;
     this.screen.alt = "";
-    shot.append(this.screen);
+    // The browser window of the figure holds the screen. The player changes
+    // its title and its address as the recording plays.
+    const win = figure.querySelector<HTMLElement>(".cdp-win");
+    let shot: HTMLElement;
+    if (win) {
+      win.querySelector(".cdp-win__view")?.replaceChildren(this.screen);
+      this.tabTitle = win.querySelector(".cdp-win__title");
+      this.address = win.querySelector(".cdp-win__address");
+      shot = win;
+    } else {
+      shot = el("div", "cdp-player__screen");
+      shot.append(this.screen);
+    }
 
     const bar = el("div", "cdp-player__bar");
     const prev = button("cdp-player__btn", "prev", "The step before");
@@ -277,6 +296,13 @@ class Player {
     this.time.textContent = `${(this.t / 1000).toFixed(1)} s of ${(tl.duration / 1000).toFixed(1)} s`;
 
     const f = Math.max(0, lastAt(tl.frames, this.t + frameLead));
+    const p = tl.pages ? lastAt(tl.pages, this.t + frameLead) : -1;
+    if (p >= 0) {
+      const page = tl.pages![p];
+      const url = page.url.replace(/^http:\/\//, "").replace(/\/$/, "");
+      if (this.tabTitle) this.tabTitle.textContent = page.title || url;
+      if (this.address) this.address.textContent = url;
+    }
     const src = this.base + tl.frames[f].file;
     if (!this.screen.src.endsWith(src)) this.screen.src = src;
 

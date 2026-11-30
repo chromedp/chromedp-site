@@ -31,6 +31,7 @@ import (
 	"github.com/chromedp/cdproto/browser"
 	"github.com/chromedp/cdproto/cdp"
 	"github.com/chromedp/cdproto/page"
+	"github.com/chromedp/cdproto/target"
 	"github.com/chromedp/chromedp"
 )
 
@@ -61,10 +62,20 @@ type Timeline struct {
 	Height   int       `json:"height"`
 	Duration int64     `json:"duration"`
 	Browser  string    `json:"browser"`
+	Pages    []Page    `json:"pages"`
 	Frames   []Frame   `json:"frames"`
 	Steps    []Step    `json:"steps"`
 	Messages []Message `json:"messages"`
 	Output   string    `json:"output"`
+}
+
+// Page is the title and the address of the tab from the time T, as Chrome
+// reports them in the event Target.targetInfoChanged. The player shows them
+// in the bar of its browser window.
+type Page struct {
+	T     int64  `json:"t"`
+	URL   string `json:"url"`
+	Title string `json:"title"`
 }
 
 // Frame is one image of the screencast, in the folder frames/.
@@ -188,6 +199,18 @@ func (r *recorder) record(handler http.Handler, run func(context.Context, io.Wri
 	}
 	r.tl.Browser = version.Product
 
+	// The title and the address of the tab. They are events of the browser,
+	// so they are not in the messages of the tab that the timeline shows.
+	tab := chromedp.FromContext(ctx).Target.TargetID
+	r.tl.Pages = []Page{{URL: "about:blank", Title: "about:blank"}}
+	if err := chromedp.ListenBrowser(ctx, func(ev any) {
+		if ev, ok := ev.(*target.EventTargetInfoChanged); ok && ev.TargetInfo.TargetID == tab {
+			r.page(ev.TargetInfo.URL, ev.TargetInfo.Title)
+		}
+	}); err != nil {
+		return fmt.Errorf("record: listening to the browser: %w", err)
+	}
+
 	// The screencast runs until stop. Subscribe before the start, so that no
 	// frame is lost.
 	sctx, stop := context.WithCancel(ctx)
@@ -214,6 +237,11 @@ func (r *recorder) record(handler http.Handler, run func(context.Context, io.Wri
 				return
 			}
 			r.frame(ev.Data)
+			// Chrome sends Target.targetInfoChanged for a new address, and
+			// not for a new title, so read the title at each frame.
+			if info, err := chromedp.CallBrowser(sctx, target.GetTargetInfo, target.GetTargetInfoParams{TargetID: tab}); err == nil {
+				r.page(info.TargetInfo.URL, info.TargetInfo.Title)
+			}
 		}
 	}()
 
@@ -237,6 +265,20 @@ func (r *recorder) record(handler http.Handler, run func(context.Context, io.Wri
 	r.flushPending()
 	r.tl.Output = out.String()
 	return nil
+}
+
+// page keeps the title and the address of the tab when one of them changed.
+func (r *recorder) page(url, title string) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if !r.recording {
+		return
+	}
+	last := r.tl.Pages[len(r.tl.Pages)-1]
+	if last.URL == url && last.Title == title {
+		return
+	}
+	r.tl.Pages = append(r.tl.Pages, Page{T: r.now(), URL: url, Title: title})
 }
 
 // now returns the time since the start of run, in milliseconds. r.mu must be
@@ -287,11 +329,12 @@ func (r *recorder) flushPending() {
 
 // wire is the part of a protocol message that the timeline reads.
 type wire struct {
-	ID     int64           `json:"id"`
-	Method string          `json:"method"`
-	Params json.RawMessage `json:"params"`
-	Result json.RawMessage `json:"result"`
-	Error  json.RawMessage `json:"error"`
+	ID        int64           `json:"id"`
+	SessionID string          `json:"sessionId"`
+	Method    string          `json:"method"`
+	Params    json.RawMessage `json:"params"`
+	Result    json.RawMessage `json:"result"`
+	Error     json.RawMessage `json:"error"`
 }
 
 // debugf receives each protocol message from chromedp, as "-> %s" for a
@@ -325,6 +368,11 @@ func (r *recorder) debugf(format string, args ...any) {
 
 	var w wire
 	if err := json.Unmarshal(b, &w); err != nil {
+		return
+	}
+	// The timeline shows the messages of the tab. A message with no session
+	// is one of the browser, such as the reads of the title above.
+	if w.SessionID == "" {
 		return
 	}
 	line := 0

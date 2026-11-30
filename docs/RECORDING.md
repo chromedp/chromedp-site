@@ -46,11 +46,11 @@ title: Fill in a form
 
 ## What the recorder writes
 
-| File              | What it holds                                                                                  |
-| ----------------- | ---------------------------------------------------------------------------------------------- |
-| `timeline.json`   | the title, the source of `run.go`, the steps, the frames, the protocol messages and the output |
-| `frames/NNNN.jpg` | the frames of the screencast                                                                   |
-| `poster.jpg`      | the last frame, which the page shows before a click                                            |
+| File              | What it holds                                                                                                                                   |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `timeline.json`   | the title, the source of `run.go`, the steps, the frames, the title and the address of the tab, the protocol messages of the tab and the output |
+| `frames/NNNN.jpg` | the frames of the screencast                                                                                                                    |
+| `poster.jpg`      | the last frame, which the page shows before a click                                                                                             |
 
 The recorder stops when the frames have more than 4 MB, when the screencast
 sent no frame, and when no line of `run.go` sent a command.

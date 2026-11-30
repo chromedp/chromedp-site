@@ -4,8 +4,35 @@
   "source": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"io\"\n\n\t\"github.com/chromedp/chromedp\"\n)\n\n// run loads the page at url, reads its title and its heading, clicks the\n// button, and prints the greeting that the click shows.\nfunc run(ctx context.Context, w io.Writer, url string) error {\n\t// Navigate loads the page and waits until it has loaded.\n\tif err := chromedp.Do(ctx, chromedp.Navigate(url)); err != nil {\n\t\treturn fmt.Errorf(\"loading the page: %w\", err)\n\t}\n\n\t// Run returns the value of an action. Title returns the title of the page.\n\ttitle, err := chromedp.Run(ctx, chromedp.Title())\n\tif err != nil {\n\t\treturn fmt.Errorf(\"reading the title: %w\", err)\n\t}\n\tfmt.Fprintf(w, \"title: %s\\n\", title)\n\n\t// Text waits for the element that the selector finds, and returns its\n\t// text.\n\theading, err := chromedp.Run(ctx, chromedp.Text(chromedp.CSS(\"h1\")))\n\tif err != nil {\n\t\treturn fmt.Errorf(\"reading the heading: %w\", err)\n\t}\n\tfmt.Fprintf(w, \"heading: %s\\n\", heading)\n\n\t// Click clicks the element like a person does, with the mouse.\n\tif err := chromedp.Do(ctx, chromedp.Click(chromedp.CSS(\"#greet\"))); err != nil {\n\t\treturn fmt.Errorf(\"clicking the button: %w\", err)\n\t}\n\n\t// The click shows the greeting. NodeVisible makes Text wait until the\n\t// element is visible.\n\tgreeting, err := chromedp.Run(ctx, chromedp.Text(chromedp.CSS(\"#greeting\"), chromedp.NodeVisible))\n\tif err != nil {\n\t\treturn fmt.Errorf(\"reading the greeting: %w\", err)\n\t}\n\tfmt.Fprintf(w, \"greeting: %s\\n\", greeting)\n\treturn nil\n}\n",
   "width": 960,
   "height": 600,
-  "duration": 3915,
+  "duration": 3917,
   "browser": "Chrome/158.0.8127.88",
+  "pages": [
+    {
+      "t": 0,
+      "url": "about:blank",
+      "title": "about:blank"
+    },
+    {
+      "t": 604,
+      "url": "http://127.0.0.1:37843/",
+      "title": "about:blank"
+    },
+    {
+      "t": 605,
+      "url": "",
+      "title": "about:blank"
+    },
+    {
+      "t": 609,
+      "url": "http://127.0.0.1:37843/",
+      "title": "127.0.0.1:37843"
+    },
+    {
+      "t": 1213,
+      "url": "http://127.0.0.1:37843/",
+      "title": "The first page"
+    }
+  ],
   "frames": [
     {
       "t": 603,
@@ -16,7 +43,7 @@
       "file": "frames/0002.jpg"
     },
     {
-      "t": 3111,
+      "t": 3112,
       "file": "frames/0003.jpg"
     }
   ],
@@ -27,22 +54,22 @@
       "code": "if err := chromedp.Do(ctx, chromedp.Navigate(url)); err != nil {"
     },
     {
-      "t": 1210,
+      "t": 1212,
       "line": 20,
       "code": "title, err := chromedp.Run(ctx, chromedp.Title())"
     },
     {
-      "t": 1812,
+      "t": 1813,
       "line": 28,
       "code": "heading, err := chromedp.Run(ctx, chromedp.Text(chromedp.CSS(\"h1\")))"
     },
     {
-      "t": 2421,
+      "t": 2422,
       "line": 35,
       "code": "if err := chromedp.Do(ctx, chromedp.Click(chromedp.CSS(\"#greet\"))); err != nil {"
     },
     {
-      "t": 3111,
+      "t": 3112,
       "line": 41,
       "code": "greeting, err := chromedp.Run(ctx, chromedp.Text(chromedp.CSS(\"#greeting\"), chromedp.NodeVisible))"
     }
@@ -54,45 +81,45 @@
       "method": "Page.navigate",
       "id": 19,
       "line": 15,
-      "text": "{\"url\":\"http://127.0.0.1:44375\"}"
+      "text": "{\"url\":\"http://127.0.0.1:37843\"}"
     },
     {
       "t": 600,
       "dir": "recv",
       "method": "Page.lifecycleEvent",
       "line": 15,
-      "text": "{\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"loaderId\":\"F3205C2BE95F4F16E62E60CB6ECC0F52\",\"name\":\"networkAlmostIdle\",\"timestamp\":151858.247541}"
+      "text": "{\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"loaderId\":\"EDB260FB097FB86A83D1E44A466BEEAF\",\"name\":\"networkAlmostIdle\",\"timestamp\":159318.517864}"
     },
     {
       "t": 600,
       "dir": "recv",
       "method": "Page.lifecycleEvent",
       "line": 15,
-      "text": "{\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"loaderId\":\"F3205C2BE95F4F16E62E60CB6ECC0F52\",\"name\":\"networkIdle\",\"timestamp\":151858.247541}"
+      "text": "{\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"loaderId\":\"EDB260FB097FB86A83D1E44A466BEEAF\",\"name\":\"networkIdle\",\"timestamp\":159318.517864}"
     },
     {
       "t": 601,
       "dir": "recv",
       "method": "Page.frameStartedNavigating",
       "line": 15,
-      "text": "{\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"url\":\"http://127.0.0.1:44375/\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"navigationType\":\"differentDocument\"}"
+      "text": "{\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"url\":\"http://127.0.0.1:37843/\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"navigationType\":\"differentDocument\"}"
     },
     {
-      "t": 602,
+      "t": 601,
       "dir": "recv",
       "method": "Page.frameStartedLoading",
       "line": 15,
-      "text": "{\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\"}"
+      "text": "{\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\"}"
     },
     {
       "t": 602,
       "dir": "recv",
       "method": "Network.requestWillBeSent",
       "line": 15,
-      "text": "{\"requestId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"documentURL\":\"http://127.0.0.1:44375/\",\"request\":{\"url\":\"http://127.0.0.1:44375/\",\"method\":\"GET\",\"headers\":{\"Upgrade-Insecure-Requests\":\"1\",\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 …"
+      "text": "{\"requestId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"documentURL\":\"http://127.0.0.1:37843/\",\"request\":{\"url\":\"http://127.0.0.1:37843/\",\"method\":\"GET\",\"headers\":{\"Upgrade-Insecure-Requests\":\"1\",\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 …"
     },
     {
-      "t": 603,
+      "t": 602,
       "dir": "recv",
       "method": "",
       "id": 20,
@@ -102,24 +129,16 @@
     {
       "t": 603,
       "dir": "recv",
-      "method": "",
-      "id": 21,
-      "line": 0,
-      "text": ""
-    },
-    {
-      "t": 604,
-      "dir": "recv",
       "method": "Network.responseReceived",
       "line": 15,
-      "text": "{\"requestId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"timestamp\":151858.865485,\"type\":\"Document\",\"response\":{\"url\":\"http://127.0.0.1:44375/\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Content-Length\":\"1221\",\"Content-Type\":\"text/html; charset=utf-8\",\"Date\":\"Su…"
+      "text": "{\"requestId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"timestamp\":159319.132788,\"type\":\"Document\",\"response\":{\"url\":\"http://127.0.0.1:37843/\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Content-Length\":\"1479\",\"Content-Type\":\"text/html; charset=utf-8\",\"Date\":\"Mo…"
     },
     {
       "t": 604,
       "dir": "recv",
       "method": "Network.requestWillBeSentExtraInfo",
       "line": 15,
-      "text": "{\"requestId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"associatedCookies\":[],\"headers\":{\"Accept\":\"text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7\",\"Accept-Encoding\":\"gzip, deflate, br, zstd\",\"Accept-Language\"…"
+      "text": "{\"requestId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"associatedCookies\":[],\"headers\":{\"Accept\":\"text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7\",\"Accept-Encoding\":\"gzip, deflate, br, zstd\",\"Accept-Language\"…"
     },
     {
       "t": 604,
@@ -127,14 +146,22 @@
       "method": "Page.navigate",
       "id": 19,
       "line": 15,
-      "text": "{\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"isDownload\":false}"
+      "text": "{\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"isDownload\":false}"
     },
     {
       "t": 604,
       "dir": "recv",
       "method": "Network.responseReceivedExtraInfo",
       "line": 15,
-      "text": "{\"requestId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"blockedCookies\":[],\"headers\":{\"Content-Length\":\"1221\",\"Content-Type\":\"text/html; charset=utf-8\",\"Date\":\"Sun, 29 Nov 2026 22:51:18 GMT\"},\"resourceIPAddressSpace\":\"Loopback\",\"statusCode\":200,\"headersText\":\"HTTP/1.1 200 OK\\r\\nContent-Type: text/html; cha…"
+      "text": "{\"requestId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"blockedCookies\":[],\"headers\":{\"Content-Length\":\"1479\",\"Content-Type\":\"text/html; charset=utf-8\",\"Date\":\"Mon, 30 Nov 2026 00:55:38 GMT\"},\"resourceIPAddressSpace\":\"Loopback\",\"statusCode\":200,\"headersText\":\"HTTP/1.1 200 OK\\r\\nContent-Type: text/html; cha…"
+    },
+    {
+      "t": 604,
+      "dir": "recv",
+      "method": "",
+      "id": 22,
+      "line": 0,
+      "text": ""
     },
     {
       "t": 604,
@@ -148,7 +175,7 @@
       "dir": "recv",
       "method": "Page.lifecycleEvent",
       "line": 15,
-      "text": "{\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"name\":\"init\",\"timestamp\":151858.866958}"
+      "text": "{\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"name\":\"init\",\"timestamp\":159319.134505}"
     },
     {
       "t": 605,
@@ -162,7 +189,7 @@
       "dir": "recv",
       "method": "Page.frameNavigated",
       "line": 15,
-      "text": "{\"frame\":{\"id\":\"C6BF08601575DB7895CDC57BA996B03A\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"url\":\"http://127.0.0.1:44375/\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:44375\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},…"
+      "text": "{\"frame\":{\"id\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"url\":\"http://127.0.0.1:37843/\",\"domainAndRegistry\":\"\",\"securityOrigin\":\"http://127.0.0.1:37843\",\"securityOriginDetails\":{\"isLocalhost\":true},\"mimeType\":\"text/html\",\"adFrameStatus\":{\"adFrameType\":\"none\"},…"
     },
     {
       "t": 606,
@@ -172,18 +199,11 @@
       "text": ""
     },
     {
-      "t": 608,
+      "t": 609,
       "dir": "recv",
       "method": "Target.targetInfoChanged",
       "line": 15,
-      "text": "{\"targetInfo\":{\"targetId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"type\":\"page\",\"title\":\"127.0.0.1:44375\",\"url\":\"http://127.0.0.1:44375/\",\"attached\":true,\"canAccessOpener\":false,\"browserContextId\":\"021AFFE01C58D2653D321D12E95516FE\"}}"
-    },
-    {
-      "t": 608,
-      "dir": "recv",
-      "method": "Target.targetInfoChanged",
-      "line": 15,
-      "text": "{\"targetInfo\":{\"targetId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"type\":\"page\",\"title\":\"127.0.0.1:44375\",\"url\":\"http://127.0.0.1:44375/\",\"attached\":true,\"canAccessOpener\":false,\"browserContextId\":\"021AFFE01C58D2653D321D12E95516FE\"}}"
+      "text": "{\"targetInfo\":{\"targetId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"type\":\"page\",\"title\":\"127.0.0.1:37843\",\"url\":\"http://127.0.0.1:37843/\",\"attached\":true,\"canAccessOpener\":false,\"browserContextId\":\"C4D8EDC2053FD970153787E2C1AC6CF6\"}}"
     },
     {
       "t": 610,
@@ -197,21 +217,21 @@
       "dir": "recv",
       "method": "Network.dataReceived",
       "line": 15,
-      "text": "{\"requestId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"timestamp\":151858.867351,\"dataLength\":1221,\"encodedDataLength\":0}"
+      "text": "{\"requestId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"timestamp\":159319.135047,\"dataLength\":1479,\"encodedDataLength\":0}"
     },
     {
       "t": 610,
       "dir": "recv",
       "method": "Runtime.executionContextCreated",
       "line": 15,
-      "text": "{\"context\":{\"id\":2,\"origin\":\"http://127.0.0.1:44375\",\"name\":\"\",\"uniqueId\":\"3041294102420354427.5256462568680088741\",\"auxData\":{\"isDefault\":true,\"type\":\"default\",\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\"}}}"
+      "text": "{\"context\":{\"id\":2,\"origin\":\"http://127.0.0.1:37843\",\"name\":\"\",\"uniqueId\":\"-8981483847347600898.-2874192094530990980\",\"auxData\":{\"isDefault\":true,\"type\":\"default\",\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\"}}}"
     },
     {
       "t": 610,
       "dir": "recv",
       "method": "Network.loadingFinished",
       "line": 15,
-      "text": "{\"requestId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"timestamp\":151858.865005,\"encodedDataLength\":1339,\"encodedBodyLength\":1221}"
+      "text": "{\"requestId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"timestamp\":159319.132451,\"encodedDataLength\":1597,\"encodedBodyLength\":1479}"
     },
     {
       "t": 610,
@@ -224,7 +244,7 @@
       "t": 610,
       "dir": "send",
       "method": "DOM.getDocument",
-      "id": 22,
+      "id": 24,
       "line": 15,
       "text": ""
     },
@@ -233,216 +253,216 @@
       "dir": "recv",
       "method": "Page.domContentEventFired",
       "line": 15,
-      "text": "{\"timestamp\":151858.869222}"
+      "text": "{\"timestamp\":159319.137282}"
     },
     {
       "t": 610,
       "dir": "recv",
       "method": "Page.lifecycleEvent",
       "line": 15,
-      "text": "{\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"name\":\"DOMContentLoaded\",\"timestamp\":151858.869222}"
+      "text": "{\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"name\":\"DOMContentLoaded\",\"timestamp\":159319.137282}"
     },
     {
-      "t": 610,
+      "t": 611,
       "dir": "recv",
       "method": "Page.loadEventFired",
       "line": 15,
-      "text": "{\"timestamp\":151858.869522}"
+      "text": "{\"timestamp\":159319.137639}"
     },
     {
-      "t": 610,
+      "t": 611,
       "dir": "recv",
       "method": "Page.lifecycleEvent",
       "line": 15,
-      "text": "{\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"name\":\"load\",\"timestamp\":151858.869522}"
+      "text": "{\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"name\":\"load\",\"timestamp\":159319.137639}"
     },
     {
-      "t": 610,
+      "t": 611,
       "dir": "recv",
       "method": "CSS.styleSheetAdded",
       "line": 15,
-      "text": "{\"header\":{\"styleSheetId\":\"style-sheet-2949349-1\",\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"sourceURL\":\"http://127.0.0.1:44375/\",\"origin\":\"regular\",\"title\":\"\",\"ownerNode\":2,\"disabled\":false,\"isInline\":true,\"isMutable\":false,\"isConstructed\":false,\"startLine\":5,\"startColumn\":11,\"length\":575,\"endLi…"
+      "text": "{\"header\":{\"styleSheetId\":\"style-sheet-3719720-1\",\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"sourceURL\":\"http://127.0.0.1:37843/\",\"origin\":\"regular\",\"title\":\"\",\"ownerNode\":2,\"disabled\":false,\"isInline\":true,\"isMutable\":false,\"isConstructed\":false,\"startLine\":5,\"startColumn\":11,\"length\":833,\"endLi…"
     },
     {
       "t": 613,
       "dir": "recv",
       "method": "Page.frameStoppedLoading",
       "line": 20,
-      "text": "{\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\"}"
+      "text": "{\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\"}"
     },
     {
-      "t": 613,
+      "t": 614,
       "dir": "recv",
       "method": "DOM.getDocument",
-      "id": 22,
+      "id": 24,
       "line": 15,
       "text": "{\"root\":{\"nodeId\":1,\"backendNodeId\":3,\"nodeType\":9,\"nodeName\":\"#document\",\"localName\":\"\",\"nodeValue\":\"\",\"childNodeCount\":2,\"children\":[{\"nodeId\":2,\"parentId\":1,\"backendNodeId\":4,\"nodeType\":10,\"nodeName\":\"html\",\"localName\":\"\",\"nodeValue\":\"\",\"publicId\":\"\",\"systemId\":\"\"},{\"nodeId\":3,\"parentId\":1,\"backe…"
     },
     {
-      "t": 1210,
+      "t": 1212,
       "dir": "send",
       "method": "Runtime.evaluate",
-      "id": 23,
+      "id": 25,
       "line": 20,
       "text": "{\"expression\":\"document.title\",\"objectGroup\":\"console\",\"includeCommandLineAPI\":true,\"returnByValue\":true}"
     },
     {
-      "t": 1211,
+      "t": 1212,
       "dir": "recv",
       "method": "CSS.mediaQueryResultChanged",
       "line": 20,
       "text": ""
     },
     {
-      "t": 1211,
+      "t": 1212,
       "dir": "recv",
       "method": "Network.requestWillBeSent",
       "line": 20,
-      "text": "{\"requestId\":\"2949349.2\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"documentURL\":\"http://127.0.0.1:44375/\",\"request\":{\"url\":\"http://127.0.0.1:44375/favicon.ico\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Linux\\\"\",\"Referer\":\"http://127.0.0.1:44375/\",\"User-Agent\":\"Mozilla/5.0 (X11; Linux x8…"
+      "text": "{\"requestId\":\"3719720.2\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"documentURL\":\"http://127.0.0.1:37843/\",\"request\":{\"url\":\"http://127.0.0.1:37843/favicon.ico\",\"method\":\"GET\",\"headers\":{\"sec-ch-ua-platform\":\"\\\"Linux\\\"\",\"Referer\":\"http://127.0.0.1:37843/\",\"User-Agent\":\"Mozilla/5.0 (X11; Linux x8…"
     },
     {
-      "t": 1211,
-      "dir": "recv",
-      "method": "Network.requestWillBeSentExtraInfo",
-      "line": 20,
-      "text": "{\"requestId\":\"2949349.2\",\"associatedCookies\":[],\"headers\":{\"Accept\":\"image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8\",\"Accept-Encoding\":\"gzip, deflate, br, zstd\",\"Accept-Language\":\"en-US,en;q=0.9\",\"Connection\":\"keep-alive\",\"Host\":\"127.0.0.1:44375\",\"Referer\":\"http://127.0.0…"
-    },
-    {
-      "t": 1211,
-      "dir": "recv",
-      "method": "Network.responseReceivedExtraInfo",
-      "line": 20,
-      "text": "{\"requestId\":\"2949349.2\",\"blockedCookies\":[],\"headers\":{\"Content-Length\":\"1221\",\"Content-Type\":\"text/html; charset=utf-8\",\"Date\":\"Sun, 29 Nov 2026 22:51:18 GMT\"},\"resourceIPAddressSpace\":\"Loopback\",\"statusCode\":200,\"headersText\":\"HTTP/1.1 200 OK\\r\\nContent-Type: text/html; charset=utf-8\\r\\nDate: Sun…"
-    },
-    {
-      "t": 1211,
+      "t": 1212,
       "dir": "recv",
       "method": "Network.responseReceived",
       "line": 20,
-      "text": "{\"requestId\":\"2949349.2\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"timestamp\":151858.876763,\"type\":\"Other\",\"response\":{\"url\":\"http://127.0.0.1:44375/favicon.ico\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Date\":\"Sun, 29 Nov 2026 22:51:18 GMT\",\"Content-Type\":\"text/html; charset=utf-8\",\"Content-L…"
+      "text": "{\"requestId\":\"3719720.2\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"timestamp\":159319.144558,\"type\":\"Other\",\"response\":{\"url\":\"http://127.0.0.1:37843/favicon.ico\",\"status\":200,\"statusText\":\"OK\",\"headers\":{\"Date\":\"Mon, 30 Nov 2026 00:55:38 GMT\",\"Content-Type\":\"text/html; charset=utf-8\",\"Content-L…"
     },
     {
-      "t": 1211,
+      "t": 1212,
       "dir": "recv",
       "method": "Network.dataReceived",
       "line": 20,
-      "text": "{\"requestId\":\"2949349.2\",\"timestamp\":151858.876802,\"dataLength\":1221,\"encodedDataLength\":0}"
+      "text": "{\"requestId\":\"3719720.2\",\"timestamp\":159319.144585,\"dataLength\":1479,\"encodedDataLength\":0}"
     },
     {
-      "t": 1211,
+      "t": 1212,
+      "dir": "recv",
+      "method": "Network.dataReceived",
+      "line": 20,
+      "text": "{\"requestId\":\"3719720.2\",\"timestamp\":159319.144675,\"dataLength\":0,\"encodedDataLength\":1479}"
+    },
+    {
+      "t": 1212,
+      "dir": "recv",
+      "method": "Network.loadingFinished",
+      "line": 20,
+      "text": "{\"requestId\":\"3719720.2\",\"timestamp\":159319.144495,\"encodedDataLength\":1597,\"encodedBodyLength\":1479}"
+    },
+    {
+      "t": 1212,
+      "dir": "recv",
+      "method": "Network.requestWillBeSentExtraInfo",
+      "line": 20,
+      "text": "{\"requestId\":\"3719720.2\",\"associatedCookies\":[],\"headers\":{\"Accept\":\"image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8\",\"Accept-Encoding\":\"gzip, deflate, br, zstd\",\"Accept-Language\":\"en-US,en;q=0.9\",\"Connection\":\"keep-alive\",\"Host\":\"127.0.0.1:37843\",\"Referer\":\"http://127.0.0…"
+    },
+    {
+      "t": 1212,
+      "dir": "recv",
+      "method": "Network.responseReceivedExtraInfo",
+      "line": 20,
+      "text": "{\"requestId\":\"3719720.2\",\"blockedCookies\":[],\"headers\":{\"Content-Length\":\"1479\",\"Content-Type\":\"text/html; charset=utf-8\",\"Date\":\"Mon, 30 Nov 2026 00:55:38 GMT\"},\"resourceIPAddressSpace\":\"Loopback\",\"statusCode\":200,\"headersText\":\"HTTP/1.1 200 OK\\r\\nContent-Type: text/html; charset=utf-8\\r\\nDate: Mon…"
+    },
+    {
+      "t": 1212,
       "dir": "send",
       "method": "DOM.getDocument",
-      "id": 24,
+      "id": 26,
       "line": 20,
       "text": ""
     },
     {
-      "t": 1211,
-      "dir": "recv",
-      "method": "Network.dataReceived",
-      "line": 20,
-      "text": "{\"requestId\":\"2949349.2\",\"timestamp\":151858.876918,\"dataLength\":0,\"encodedDataLength\":1221}"
-    },
-    {
-      "t": 1211,
-      "dir": "recv",
-      "method": "Network.loadingFinished",
-      "line": 20,
-      "text": "{\"requestId\":\"2949349.2\",\"timestamp\":151858.876676,\"encodedDataLength\":1339,\"encodedBodyLength\":1221}"
-    },
-    {
-      "t": 1211,
+      "t": 1212,
       "dir": "recv",
       "method": "Page.lifecycleEvent",
       "line": 20,
-      "text": "{\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"name\":\"firstMeaningfulPaintCandidate\",\"timestamp\":151858.887453}"
+      "text": "{\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"name\":\"firstMeaningfulPaintCandidate\",\"timestamp\":159319.155093}"
     },
     {
-      "t": 1211,
+      "t": 1212,
       "dir": "recv",
       "method": "Page.lifecycleEvent",
       "line": 20,
-      "text": "{\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"name\":\"firstContentfulPaint\",\"timestamp\":151858.887453}"
+      "text": "{\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"name\":\"firstContentfulPaint\",\"timestamp\":159319.155093}"
     },
     {
-      "t": 1211,
+      "t": 1212,
       "dir": "recv",
       "method": "Page.lifecycleEvent",
       "line": 20,
-      "text": "{\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"name\":\"firstPaint\",\"timestamp\":151858.887453}"
+      "text": "{\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"name\":\"firstPaint\",\"timestamp\":159319.155093}"
     },
     {
-      "t": 1211,
+      "t": 1212,
       "dir": "recv",
       "method": "Page.lifecycleEvent",
       "line": 20,
-      "text": "{\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"name\":\"networkAlmostIdle\",\"timestamp\":151858.869458}"
+      "text": "{\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"name\":\"networkAlmostIdle\",\"timestamp\":159319.137567}"
     },
     {
-      "t": 1211,
+      "t": 1212,
       "dir": "recv",
       "method": "Page.lifecycleEvent",
       "line": 20,
-      "text": "{\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"name\":\"firstMeaningfulPaint\",\"timestamp\":151858.887453}"
+      "text": "{\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"name\":\"firstMeaningfulPaint\",\"timestamp\":159319.155093}"
     },
     {
-      "t": 1211,
+      "t": 1212,
       "dir": "recv",
       "method": "Page.lifecycleEvent",
       "line": 20,
-      "text": "{\"frameId\":\"C6BF08601575DB7895CDC57BA996B03A\",\"loaderId\":\"7CBDAC16D63D1E87EF24712134BC91C9\",\"name\":\"networkIdle\",\"timestamp\":151858.876939}"
+      "text": "{\"frameId\":\"A6F644EA4E9A959460E1E0C51F47C0FE\",\"loaderId\":\"2B934C39ABD2EABB9C4079930D72D9B8\",\"name\":\"networkIdle\",\"timestamp\":159319.144691}"
     },
     {
-      "t": 1211,
+      "t": 1212,
       "dir": "recv",
       "method": "Runtime.evaluate",
-      "id": 23,
+      "id": 25,
       "line": 20,
       "text": "{\"result\":{\"type\":\"string\",\"value\":\"The first page\"}}"
-    },
-    {
-      "t": 1211,
-      "dir": "recv",
-      "method": "DOM.getDocument",
-      "id": 24,
-      "line": 20,
-      "text": "{\"root\":{\"nodeId\":6,\"backendNodeId\":3,\"nodeType\":9,\"nodeName\":\"#document\",\"localName\":\"\",\"nodeValue\":\"\",\"childNodeCount\":2,\"children\":[{\"nodeId\":7,\"parentId\":6,\"backendNodeId\":4,\"nodeType\":10,\"nodeName\":\"html\",\"localName\":\"\",\"nodeValue\":\"\",\"publicId\":\"\",\"systemId\":\"\"},{\"nodeId\":8,\"parentId\":6,\"backe…"
     },
     {
       "t": 1212,
       "dir": "recv",
       "method": "",
-      "id": 25,
+      "id": 27,
       "line": 0,
       "text": ""
     },
     {
-      "t": 1812,
+      "t": 1212,
+      "dir": "recv",
+      "method": "DOM.getDocument",
+      "id": 26,
+      "line": 20,
+      "text": "{\"root\":{\"nodeId\":6,\"backendNodeId\":3,\"nodeType\":9,\"nodeName\":\"#document\",\"localName\":\"\",\"nodeValue\":\"\",\"childNodeCount\":2,\"children\":[{\"nodeId\":7,\"parentId\":6,\"backendNodeId\":4,\"nodeType\":10,\"nodeName\":\"html\",\"localName\":\"\",\"nodeValue\":\"\",\"publicId\":\"\",\"systemId\":\"\"},{\"nodeId\":8,\"parentId\":6,\"backe…"
+    },
+    {
+      "t": 1813,
       "dir": "send",
       "method": "DOM.querySelector",
-      "id": 26,
+      "id": 29,
       "line": 28,
       "text": "{\"nodeId\":6,\"selector\":\"h1\"}"
     },
     {
-      "t": 1813,
+      "t": 1814,
       "dir": "recv",
       "method": "DOM.setChildNodes",
       "line": 28,
       "text": "{\"parentId\":10,\"nodes\":[{\"nodeId\":11,\"parentId\":10,\"backendNodeId\":8,\"nodeType\":1,\"nodeName\":\"MAIN\",\"localName\":\"main\",\"nodeValue\":\"\",\"childNodeCount\":4,\"attributes\":[]},{\"nodeId\":12,\"parentId\":10,\"backendNodeId\":9,\"nodeType\":1,\"nodeName\":\"SCRIPT\",\"localName\":\"script\",\"nodeValue\":\"\",\"childNodeCount\"…"
     },
     {
-      "t": 1813,
+      "t": 1814,
       "dir": "recv",
       "method": "DOM.setChildNodes",
       "line": 28,
       "text": "{\"parentId\":11,\"nodes\":[{\"nodeId\":14,\"parentId\":11,\"backendNodeId\":11,\"nodeType\":1,\"nodeName\":\"H1\",\"localName\":\"h1\",\"nodeValue\":\"\",\"childNodeCount\":1,\"children\":[{\"nodeId\":15,\"parentId\":14,\"backendNodeId\":12,\"nodeType\":3,\"nodeName\":\"#text\",\"localName\":\"\",\"nodeValue\":\"Hello from chromedp\"}],\"attribut…"
     },
     {
-      "t": 1813,
+      "t": 1814,
       "dir": "recv",
       "method": "DOM.querySelector",
-      "id": 26,
+      "id": 29,
       "line": 28,
       "text": "{\"nodeId\":14}"
     },
@@ -450,7 +470,7 @@
       "t": 1819,
       "dir": "send",
       "method": "DOM.querySelector",
-      "id": 27,
+      "id": 30,
       "line": 28,
       "text": "{\"nodeId\":6,\"selector\":\"h1\"}"
     },
@@ -458,191 +478,191 @@
       "t": 1819,
       "dir": "recv",
       "method": "DOM.querySelector",
-      "id": 27,
+      "id": 30,
       "line": 28,
       "text": "{\"nodeId\":14}"
     },
     {
-      "t": 1819,
+      "t": 1820,
       "dir": "send",
       "method": "DOM.resolveNode",
-      "id": 28,
+      "id": 31,
       "line": 28,
       "text": "{\"nodeId\":14}"
     },
     {
-      "t": 1819,
+      "t": 1820,
       "dir": "recv",
       "method": "DOM.resolveNode",
-      "id": 28,
+      "id": 31,
       "line": 28,
-      "text": "{\"object\":{\"type\":\"object\",\"subtype\":\"node\",\"className\":\"HTMLHeadingElement\",\"description\":\"h1\",\"objectId\":\"-7282693995506584480.2.1\"}}"
+      "text": "{\"object\":{\"type\":\"object\",\"subtype\":\"node\",\"className\":\"HTMLHeadingElement\",\"description\":\"h1\",\"objectId\":\"-4207899222680119371.2.1\"}}"
     },
     {
       "t": 1820,
       "dir": "send",
       "method": "Runtime.callFunctionOn",
-      "id": 29,
+      "id": 32,
       "line": 28,
       "text": "{\"functionDeclaration\":\"function text() {\\n    // A text node has no layout of its own and no innerText, so use the\\n    // element that holds it.\\n    const el = this.nodeType === 1 ? this : this.parentElement;\\n    if (el \u0026\u0026 (el.offsetWidth || el.offsetHeight || el.getClientRects().length)) {\\n   …"
     },
     {
-      "t": 1820,
+      "t": 1821,
       "dir": "recv",
       "method": "Runtime.callFunctionOn",
-      "id": 29,
+      "id": 32,
       "line": 28,
       "text": "{\"result\":{\"type\":\"string\",\"value\":\"Hello from chromedp\"}}"
     },
     {
-      "t": 1820,
+      "t": 1821,
       "dir": "send",
       "method": "Runtime.releaseObject",
-      "id": 30,
+      "id": 33,
       "line": 28,
-      "text": "{\"objectId\":\"-7282693995506584480.2.1\"}"
+      "text": "{\"objectId\":\"-4207899222680119371.2.1\"}"
     },
     {
-      "t": 1820,
+      "t": 1821,
       "dir": "recv",
       "method": "Runtime.releaseObject",
-      "id": 30,
+      "id": 33,
       "line": 28,
       "text": ""
     },
     {
-      "t": 2421,
+      "t": 2422,
       "dir": "send",
       "method": "DOM.querySelector",
-      "id": 31,
+      "id": 34,
       "line": 35,
       "text": "{\"nodeId\":6,\"selector\":\"#greet\"}"
     },
     {
-      "t": 2421,
+      "t": 2422,
       "dir": "recv",
       "method": "DOM.querySelector",
-      "id": 31,
+      "id": 34,
       "line": 35,
       "text": "{\"nodeId\":18}"
     },
     {
-      "t": 2422,
+      "t": 2423,
       "dir": "send",
       "method": "DOM.getBoxModel",
-      "id": 32,
+      "id": 35,
       "line": 35,
       "text": "{\"nodeId\":18}"
     },
     {
-      "t": 2422,
+      "t": 2423,
       "dir": "recv",
       "method": "DOM.getBoxModel",
-      "id": 32,
+      "id": 35,
       "line": 35,
       "text": "{\"model\":{\"content\":[182,240.109375,257.296875,240.109375,257.296875,267.109375,182,267.109375],\"padding\":[160,230.109375,279.296875,230.109375,279.296875,277.109375,160,277.109375],\"border\":[160,230.109375,279.296875,230.109375,279.296875,277.109375,160,277.109375],\"margin\":[160,230.109375,279.2968…"
     },
     {
-      "t": 2422,
+      "t": 2424,
       "dir": "send",
       "method": "DOM.resolveNode",
-      "id": 33,
+      "id": 36,
       "line": 35,
       "text": "{\"nodeId\":18}"
     },
     {
-      "t": 2423,
+      "t": 2424,
       "dir": "recv",
       "method": "DOM.resolveNode",
-      "id": 33,
+      "id": 36,
       "line": 35,
-      "text": "{\"object\":{\"type\":\"object\",\"subtype\":\"node\",\"className\":\"HTMLButtonElement\",\"description\":\"button#greet\",\"objectId\":\"-7282693995506584480.2.2\"}}"
+      "text": "{\"object\":{\"type\":\"object\",\"subtype\":\"node\",\"className\":\"HTMLButtonElement\",\"description\":\"button#greet\",\"objectId\":\"-4207899222680119371.2.2\"}}"
     },
     {
-      "t": 2423,
+      "t": 2424,
       "dir": "send",
       "method": "Runtime.callFunctionOn",
-      "id": 34,
+      "id": 37,
       "line": 35,
-      "text": "{\"functionDeclaration\":\"function visible() {\\n    return Boolean(this.offsetWidth || this.offsetHeight || this.getClientRects().length);\\n}\\n\",\"objectId\":\"-7282693995506584480.2.2\",\"silent\":true,\"returnByValue\":true}"
+      "text": "{\"functionDeclaration\":\"function visible() {\\n    return Boolean(this.offsetWidth || this.offsetHeight || this.getClientRects().length);\\n}\\n\",\"objectId\":\"-4207899222680119371.2.2\",\"silent\":true,\"returnByValue\":true}"
     },
     {
-      "t": 2423,
+      "t": 2425,
       "dir": "recv",
       "method": "Runtime.callFunctionOn",
-      "id": 34,
+      "id": 37,
       "line": 35,
       "text": "{\"result\":{\"type\":\"boolean\",\"value\":true}}"
     },
     {
-      "t": 2423,
+      "t": 2425,
       "dir": "send",
       "method": "Runtime.releaseObject",
-      "id": 35,
+      "id": 38,
       "line": 35,
-      "text": "{\"objectId\":\"-7282693995506584480.2.2\"}"
+      "text": "{\"objectId\":\"-4207899222680119371.2.2\"}"
     },
     {
-      "t": 2423,
+      "t": 2425,
       "dir": "recv",
       "method": "Runtime.releaseObject",
-      "id": 35,
+      "id": 38,
       "line": 35,
       "text": ""
     },
     {
-      "t": 2424,
+      "t": 2425,
       "dir": "send",
       "method": "DOM.scrollIntoViewIfNeeded",
-      "id": 36,
+      "id": 39,
       "line": 35,
       "text": "{\"nodeId\":18}"
     },
     {
-      "t": 2424,
+      "t": 2425,
       "dir": "recv",
       "method": "DOM.scrollIntoViewIfNeeded",
-      "id": 36,
+      "id": 39,
       "line": 35,
       "text": ""
     },
     {
-      "t": 2424,
+      "t": 2426,
       "dir": "send",
       "method": "DOM.getContentQuads",
-      "id": 37,
+      "id": 40,
       "line": 35,
       "text": "{\"nodeId\":18}"
     },
     {
-      "t": 2424,
+      "t": 2426,
       "dir": "recv",
       "method": "DOM.getContentQuads",
-      "id": 37,
+      "id": 40,
       "line": 35,
       "text": "{\"quads\":[[160,230.109375,279.296875,230.109375,279.296875,277.109375,160,277.109375]]}"
     },
     {
-      "t": 2465,
+      "t": 2466,
       "dir": "send",
       "method": "Input.dispatchMouseEvent",
-      "id": 38,
+      "id": 41,
       "line": 35,
       "text": "{\"type\":\"mousePressed\",\"x\":219.6484375,\"y\":253.609375,\"button\":\"left\",\"clickCount\":1}"
     },
     {
-      "t": 2466,
+      "t": 2467,
       "dir": "recv",
       "method": "Input.dispatchMouseEvent",
-      "id": 38,
+      "id": 41,
       "line": 35,
       "text": ""
     },
     {
-      "t": 2506,
+      "t": 2507,
       "dir": "send",
       "method": "Input.dispatchMouseEvent",
-      "id": 39,
+      "id": 42,
       "line": 35,
       "text": "{\"type\":\"mouseReleased\",\"x\":219.6484375,\"y\":253.609375,\"button\":\"left\",\"clickCount\":1}"
     },
@@ -650,37 +670,37 @@
       "t": 2511,
       "dir": "recv",
       "method": "Input.dispatchMouseEvent",
-      "id": 39,
+      "id": 42,
       "line": 35,
       "text": ""
     },
     {
-      "t": 2511,
+      "t": 2512,
       "dir": "recv",
       "method": "DOM.childNodeCountUpdated",
       "line": 35,
       "text": "{\"nodeId\":20,\"childNodeCount\":1}"
     },
     {
-      "t": 2511,
+      "t": 2512,
       "dir": "recv",
       "method": "DOM.attributeRemoved",
-      "line": 35,
+      "line": 41,
       "text": "{\"nodeId\":20,\"name\":\"hidden\"}"
     },
     {
-      "t": 3111,
+      "t": 3112,
       "dir": "send",
       "method": "DOM.querySelector",
-      "id": 40,
+      "id": 43,
       "line": 41,
       "text": "{\"nodeId\":6,\"selector\":\"#greeting\"}"
     },
     {
-      "t": 3111,
+      "t": 3112,
       "dir": "recv",
       "method": "",
-      "id": 41,
+      "id": 44,
       "line": 0,
       "text": ""
     },
@@ -688,119 +708,119 @@
       "t": 3112,
       "dir": "recv",
       "method": "DOM.querySelector",
-      "id": 40,
+      "id": 43,
       "line": 41,
       "text": "{\"nodeId\":20}"
     },
     {
-      "t": 3112,
+      "t": 3113,
       "dir": "send",
       "method": "DOM.getBoxModel",
-      "id": 42,
+      "id": 46,
       "line": 41,
       "text": "{\"nodeId\":20}"
     },
     {
-      "t": 3112,
+      "t": 3113,
       "dir": "recv",
       "method": "DOM.getBoxModel",
-      "id": 42,
+      "id": 46,
       "line": 41,
       "text": "{\"model\":{\"content\":[176,317.109375,784,317.109375,784,344.109375,176,344.109375],\"padding\":[160,301.109375,800,301.109375,800,360.109375,160,360.109375],\"border\":[160,301.109375,800,301.109375,800,360.109375,160,360.109375],\"margin\":[160,277.109375,800,277.109375,800,378.109375,160,378.109375],\"wid…"
     },
     {
-      "t": 3112,
+      "t": 3114,
       "dir": "send",
       "method": "DOM.resolveNode",
-      "id": 43,
+      "id": 47,
       "line": 41,
       "text": "{\"nodeId\":20}"
     },
     {
-      "t": 3113,
+      "t": 3114,
       "dir": "recv",
       "method": "DOM.resolveNode",
-      "id": 43,
+      "id": 47,
       "line": 41,
-      "text": "{\"object\":{\"type\":\"object\",\"subtype\":\"node\",\"className\":\"HTMLParagraphElement\",\"description\":\"p#greeting\",\"objectId\":\"-7282693995506584480.2.3\"}}"
+      "text": "{\"object\":{\"type\":\"object\",\"subtype\":\"node\",\"className\":\"HTMLParagraphElement\",\"description\":\"p#greeting\",\"objectId\":\"-4207899222680119371.2.3\"}}"
     },
     {
-      "t": 3113,
+      "t": 3114,
       "dir": "send",
       "method": "Runtime.callFunctionOn",
-      "id": 44,
+      "id": 48,
       "line": 41,
-      "text": "{\"functionDeclaration\":\"function visible() {\\n    return Boolean(this.offsetWidth || this.offsetHeight || this.getClientRects().length);\\n}\\n\",\"objectId\":\"-7282693995506584480.2.3\",\"silent\":true,\"returnByValue\":true}"
+      "text": "{\"functionDeclaration\":\"function visible() {\\n    return Boolean(this.offsetWidth || this.offsetHeight || this.getClientRects().length);\\n}\\n\",\"objectId\":\"-4207899222680119371.2.3\",\"silent\":true,\"returnByValue\":true}"
     },
     {
-      "t": 3113,
+      "t": 3114,
       "dir": "recv",
       "method": "Runtime.callFunctionOn",
-      "id": 44,
+      "id": 48,
       "line": 41,
       "text": "{\"result\":{\"type\":\"boolean\",\"value\":true}}"
     },
     {
-      "t": 3113,
+      "t": 3115,
       "dir": "send",
       "method": "Runtime.releaseObject",
-      "id": 45,
+      "id": 49,
       "line": 41,
-      "text": "{\"objectId\":\"-7282693995506584480.2.3\"}"
+      "text": "{\"objectId\":\"-4207899222680119371.2.3\"}"
     },
     {
-      "t": 3113,
+      "t": 3115,
       "dir": "recv",
       "method": "Runtime.releaseObject",
-      "id": 45,
+      "id": 49,
       "line": 41,
       "text": ""
     },
     {
-      "t": 3113,
+      "t": 3116,
       "dir": "send",
       "method": "DOM.resolveNode",
-      "id": 46,
+      "id": 50,
       "line": 41,
       "text": "{\"nodeId\":20}"
     },
     {
-      "t": 3114,
+      "t": 3116,
       "dir": "recv",
       "method": "DOM.resolveNode",
-      "id": 46,
+      "id": 50,
       "line": 41,
-      "text": "{\"object\":{\"type\":\"object\",\"subtype\":\"node\",\"className\":\"HTMLParagraphElement\",\"description\":\"p#greeting\",\"objectId\":\"-7282693995506584480.2.4\"}}"
+      "text": "{\"object\":{\"type\":\"object\",\"subtype\":\"node\",\"className\":\"HTMLParagraphElement\",\"description\":\"p#greeting\",\"objectId\":\"-4207899222680119371.2.4\"}}"
     },
     {
-      "t": 3114,
+      "t": 3116,
       "dir": "send",
       "method": "Runtime.callFunctionOn",
-      "id": 47,
+      "id": 51,
       "line": 41,
       "text": "{\"functionDeclaration\":\"function text() {\\n    // A text node has no layout of its own and no innerText, so use the\\n    // element that holds it.\\n    const el = this.nodeType === 1 ? this : this.parentElement;\\n    if (el \u0026\u0026 (el.offsetWidth || el.offsetHeight || el.getClientRects().length)) {\\n   …"
     },
     {
-      "t": 3115,
+      "t": 3116,
       "dir": "recv",
       "method": "Runtime.callFunctionOn",
-      "id": 47,
+      "id": 51,
       "line": 41,
       "text": "{\"result\":{\"type\":\"string\",\"value\":\"Hello, Gopher! The button was clicked.\"}}"
     },
     {
-      "t": 3115,
+      "t": 3116,
       "dir": "send",
       "method": "Runtime.releaseObject",
-      "id": 48,
+      "id": 52,
       "line": 41,
-      "text": "{\"objectId\":\"-7282693995506584480.2.4\"}"
+      "text": "{\"objectId\":\"-4207899222680119371.2.4\"}"
     },
     {
-      "t": 3115,
+      "t": 3116,
       "dir": "recv",
       "method": "Runtime.releaseObject",
-      "id": 48,
+      "id": 52,
       "line": 41,
       "text": ""
     }

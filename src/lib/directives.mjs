@@ -67,6 +67,48 @@ function stepItems(tl) {
   return tl.steps.map((s) => ({ line: s.line, code: s.code }));
 }
 
+// The icons of the bar of the browser window, in a box of 24 by 24.
+const winIcons = {
+  back: "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z",
+  forward: "M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4z",
+  reload: "M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z",
+  info: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z",
+};
+
+/** svg returns an icon of the window as SVG. */
+function svg(name) {
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${winIcons[name]}"/></svg>`;
+}
+
+/** shortURL returns an address as the bar of Chrome shows it, with no http://. */
+export function shortURL(url) {
+  return url.replace(/^http:\/\//, "").replace(/\/$/, "");
+}
+
+/**
+ * windowHTML returns a browser window around view: a tab with the title of
+ * the page and a bar with its address, as Chrome reported them at the end of
+ * the recording. The player changes them as it plays. The window is drawn by
+ * the site, and only the page in it is the screencast of Chrome.
+ */
+function windowHTML(tl, view) {
+  const last = tl.pages?.at(-1) ?? { url: "about:blank", title: "about:blank" };
+  return (
+    `<div class="cdp-win not-content">` +
+    `<div class="cdp-win__top">` +
+    `<span class="cdp-win__dots" aria-hidden="true"><i></i><i></i><i></i></span>` +
+    `<span class="cdp-win__tab"><span class="cdp-win__favicon" aria-hidden="true"></span>` +
+    `<span class="cdp-win__title">${escape(last.title || shortURL(last.url))}</span></span>` +
+    `</div>` +
+    `<div class="cdp-win__nav" aria-hidden="true">` +
+    `${svg("back")}${svg("forward")}${svg("reload")}` +
+    `<span class="cdp-win__url">${svg("info")}<span class="cdp-win__address">${escape(shortURL(last.url))}</span></span>` +
+    `</div>` +
+    `<div class="cdp-win__view">${view}</div>` +
+    `</div>`
+  );
+}
+
 /** recordingHTML returns the figure of a recording. src/scripts/player.ts plays it. */
 export function recordingHTML(name, caption, where) {
   const tl = timeline(name, where);
@@ -78,8 +120,11 @@ export function recordingHTML(name, caption, where) {
   return (
     `<figure class="cdp-rec" data-src="${base}" data-title="${escape(label)}">` +
     `<div class="cdp-rec__stage">` +
-    `<img class="cdp-rec__poster" src="${base}poster.jpg" width="${tl.width}" height="${tl.height}" ` +
-    `alt="The page at the end of the recording: ${escape(label)}" loading="lazy" />` +
+    windowHTML(
+      tl,
+      `<img class="cdp-rec__poster" src="${base}poster.jpg" width="${tl.width}" height="${tl.height}" ` +
+        `alt="The page at the end of the recording: ${escape(label)}" loading="lazy" />`
+    ) +
     `<button type="button" class="cdp-rec__start" aria-label="Play the recording: ${escape(label)}">` +
     `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>` +
     `Play the recording</button>` +
