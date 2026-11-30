@@ -43,7 +43,9 @@ add a row for it or delete it.
    `scripts/prepare.mjs` from `cms/`. A folder of `public/recordings/` is made
    by `cmd/record` from a tutorial and its script in `recordings/`.
    `src/data/generated/examples.json` is made by `cmd/gen` from
-   `chromedp/examples`. Change the source, then make the file again.
+   `chromedp/examples`. `src/data/generated/highlight.json` is made by each
+   build from the Go code of the site (D11), and is not committed. Change the
+   source, then make the file again.
 
 2. A page is a `.md` file, never `.mdx`, so that the web editor can open it.
    Anything that is more than Markdown is a directive: `::recording`,
@@ -103,22 +105,25 @@ for a rule or for something still to decide.
 bash scripts/precommit.sh
 ```
 
-It runs gofmt, `go vet`, `go test`, the tests of `src/lib/`, prettier,
+It runs gofmt, `go vet`, `go test`, the same for the module `highlight/`, the
+tests of `src/lib/`, prettier,
 `astro check`, the build, and a check of the built pages, and prints one
 verdict on its last line. With `CHROMEDP_SITE_BROWSER_TEST=1`, `go test` also
 runs each tutorial in Chrome.
 
 `go.mod` sits next to `node_modules`, which can hold Go files. Name the Go
 packages, `./cmd/...`, `./internal/...` and `./tutorials/...`, and never
-`./...`.
+`./...`. `highlight/` is a module of its own, because transit needs Go 1.27.1.
+Run `go` commands for it with `go -C highlight`.
 
 ## Sibling repositories
 
-| Repository          | What it holds                                                  |
-| ------------------- | -------------------------------------------------------------- |
-| `chromedp/chromedp` | the package that the site documents. `go.mod` pins its release |
-| `chromedp/cdproto`  | the commands, events and types of the protocol                 |
-| `chromedp/examples` | the programs that `cmd/gen` lists in the page of the examples  |
+| Repository          | What it holds                                                       |
+| ------------------- | ------------------------------------------------------------------- |
+| `chromedp/chromedp` | the package that the site documents. `go.mod` pins its release      |
+| `chromedp/cdproto`  | the commands, events and types of the protocol                      |
+| `chromedp/examples` | the programs that `cmd/gen` lists in the page of the examples       |
+| `xo/transit`        | the Go grammar and the style `onedark` that color the Go code (D11) |
 
 Do not change a sibling repository from here. If chromedp must change for a
 page, add an item to `docs/BACKLOG.md` here and tell a maintainer.

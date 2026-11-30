@@ -10,8 +10,9 @@ pnpm install --frozen-lockfile
 pnpm run build
 ```
 
-`pnpm run build` runs `scripts/prepare.mjs`, which makes `public/admin/`, then
-`astro build`. These variables change it:
+`pnpm run build` runs `scripts/prepare.mjs`, which makes `public/admin/` and
+the colors of the Go code (D11), then `astro build`. So the build needs Go
+1.27.1 or later, for the module `highlight/`. These variables change it:
 
 | Variable       | What it sets                                                       | Default                                  |
 | -------------- | ------------------------------------------------------------------ | ---------------------------------------- |

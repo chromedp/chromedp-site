@@ -15,6 +15,7 @@
 // same facts. See docs/CONTENT.md.
 
 import { existsSync, readFileSync } from "node:fs";
+import { codeHTML, lines as coloredLines } from "./highlight.mjs";
 import { pathToFileURL } from "node:url";
 
 // The root of the repository. The build and the tests run there. Vite bundles
@@ -85,8 +86,21 @@ export function recordingHTML(name, caption, where) {
     `<figcaption>${escape(label)}. A recording of <code>${escape(tl.file)}</code> in ${escape(tl.browser)}. ` +
     `Step through it to see the line of Go, the page and the protocol messages of each step.</figcaption>` +
     `<details class="cdp-rec__steps"><summary>The steps of the recording</summary><ol>${steps}</ol></details>` +
+    colored(tl.source) +
     `</figure>`
   );
+}
+
+/**
+ * colored returns the colored lines of run.go for the player, as JSON in a
+ * script element, or "" when highlight.json does not hold them. The player
+ * then shows the plain text.
+ */
+function colored(source) {
+  const lines = coloredLines(source);
+  if (!lines) return "";
+  const json = JSON.stringify(lines).replaceAll("<", "\\u003c");
+  return `<script type="application/json" class="cdp-rec__lines">${json}</script>`;
 }
 
 /** recordingMarkdown returns the text of a recording for a Markdown twin. */
@@ -136,6 +150,21 @@ export function programMarkdown(name, where = "a page") {
   );
   out.push(fence("text", "Output", readFileSync(expected, "utf8")));
   return out.join("\n\n");
+}
+
+/**
+ * programSite returns the files of a tutorial for a page of the site: the Go
+ * files as code blocks with the colors of transit, and the rest as Markdown.
+ * The twins use programMarkdown, which has the same text.
+ */
+export function programSite(name, where = "a page") {
+  return programMarkdown(name, where).replace(
+    /^````go title="([^"]+)"\n([\s\S]*?)\n````$/gm,
+    (fence, title, text) => {
+      const html = codeHTML(text, title);
+      return html ? `\n${html}\n` : fence;
+    }
+  );
 }
 
 /** examples reads src/data/generated/examples.json, which cmd/gen writes. */
@@ -204,10 +233,19 @@ export function directives() {
             mdxExpressions: false,
           };
         case "program":
-          return { raw: programMarkdown(name, where), mdxExpressions: false };
+          return { raw: programSite(name, where), mdxExpressions: false };
         case "examples":
           return { raw: examplesMarkdown(where), mdxExpressions: false };
       }
+    },
+    // A code block of Go gets the colors of transit (D11). The other code
+    // blocks, and a Go text that highlight.json does not hold, stay with
+    // Expressive Code.
+    code(node) {
+      if (node.lang !== "go") return;
+      const title = /title="([^"]*)"/.exec(node.meta ?? "")?.[1] ?? "";
+      const html = codeHTML(node.value, title);
+      if (html) return { raw: html, mdxExpressions: false };
     },
   };
 }

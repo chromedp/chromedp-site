@@ -24,6 +24,10 @@ export default defineConfig({
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/chromedp/chromedp" }],
       editLink: { baseUrl: "https://github.com/chromedp/chromedp-site/edit/main/" },
       customCss: ["./src/styles/site.css"],
+      // The Go code has the colors of the style onedark of transit (D11).
+      // The other code blocks take the same theme of Shiki, so that every
+      // code block looks the same.
+      expressiveCode: { themes: ["one-dark-pro"] },
       components: { Head: "./src/components/Head.astro" },
       // A link to a page that does not exist stops the build. A link to a file
       // of public/ passes. The editor at /admin/ is a directory of public/ that

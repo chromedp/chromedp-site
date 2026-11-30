@@ -242,3 +242,78 @@
   font-size: var(--sl-text-xs);
   color: var(--sl-color-gray-3);
 }
+
+/* The code blocks of Go, with the colors of the style onedark of transit
+   (D11). src/lib/highlight.mjs writes them, and each colored part has its
+   color in its style attribute. The block has the background and the default
+   color of onedark, and the frame of the code blocks of Expressive Code. */
+.cdp-code {
+  --cdp-code-fg: #abb2bf;
+  --cdp-code-bg: #282c34;
+  position: relative;
+  margin: 1rem 0;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.375rem;
+  overflow: hidden;
+  background: var(--cdp-code-bg);
+}
+
+.cdp-code__title {
+  padding: 0.35rem 1rem;
+  border-bottom: 1px solid #3e4451;
+  background: #21252b;
+  color: var(--cdp-code-fg);
+  font-family: var(--__sl-font-mono);
+  font-size: var(--sl-text-xs);
+}
+
+.cdp-code__pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  border: 0;
+  background: var(--cdp-code-bg);
+  color: var(--cdp-code-fg);
+  font-size: var(--sl-text-code, 0.875rem);
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+.cdp-code__copy {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.5rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid #3e4451;
+  border-radius: 0.25rem;
+  background: #21252b;
+  color: var(--cdp-code-fg);
+  font: inherit;
+  font-size: var(--sl-text-xs);
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.cdp-code:not(.cdp-code--titled) .cdp-code__copy {
+  top: 0.5rem;
+}
+
+.cdp-code__copy:hover,
+.cdp-code__copy:focus-visible {
+  opacity: 1;
+}
+
+/* The code of the player has the colors of onedark too. */
+.cdp-player__code {
+  background: #282c34;
+  color: #abb2bf;
+}
+
+.cdp-player__line::before {
+  color: #636d83;
+}
+
+.cdp-player__line--on {
+  background: #3e4451;
+  box-shadow: inset 3px 0 0 var(--sl-color-accent);
+}

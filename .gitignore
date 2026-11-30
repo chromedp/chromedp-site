@@ -31,3 +31,6 @@ pnpm-debug.log*
 !/.claude/
 /.claude/settings.local.json
 /.claude/worktrees/
+
+# made by scripts/prepare.mjs from the Go code of the site (D11)
+/src/data/generated/highlight.json

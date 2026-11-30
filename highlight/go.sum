@@ -1,0 +1,6 @@
+github.com/xo/transit v0.7.11 h1:8TOzUsBiKLpnvZ5abY/csirrmZGNsEW4EV7386KNqpM=
+github.com/xo/transit v0.7.11/go.mod h1:ueke4BlW4h4kIbUEgQbZZSDLxKYSWWIMxXIjprpdT/8=
+github.com/xo/transit/grammars/go v0.7.11 h1:Xjbll4tX7vRh3JM9tWSMDp90DE/cAZxUvt2Og6R9CF8=
+github.com/xo/transit/grammars/go v0.7.11/go.mod h1:+MhdXngPaZ5RR2syh2JYekX0jshRUzNQh9jL28NGB2E=
+github.com/xo/transit/styles v0.7.11 h1:FPuItCwr9VCrsabMyekVnp7msHcj+DvZ0ic9i5qP9JU=
+github.com/xo/transit/styles v0.7.11/go.mod h1:VSvOlIHSFF048RVnU7zEGYO5TbgPt4d4IwGYqTa0C6g=

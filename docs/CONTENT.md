@@ -53,6 +53,20 @@ frontmatter. A new field goes in `src/content.config.ts` and in
   build stops on a link to a page or a heading that does not exist. A link to
   a file of `public/`, to a twin or to `/llms.txt` passes.
 
+## Go code
+
+A code block of Go, and the files that `::program` shows, have the colors of
+the style `onedark` of transit (D11). The build colors them, so write the
+block as usual, with the language `go`. An optional title names the file:
+
+````md
+```go title="main.go"
+package main
+```
+````
+
+The other code blocks keep the colors of Expressive Code.
+
 ## Directives
 
 A page holds Markdown, Starlight's asides, and these directives, each on a

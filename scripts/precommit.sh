@@ -23,7 +23,7 @@ step() {
 
 gofmt_clean() {
   local files
-  files=$(gofmt -l cmd internal tutorials)
+  files=$(gofmt -l cmd internal tutorials highlight)
   if [ -n "$files" ]; then
     echo "gofmt would change:"
     echo "$files"
@@ -36,6 +36,10 @@ gofmt_clean() {
 step gofmt gofmt_clean
 step "go vet" go vet ./cmd/... ./internal/... ./tutorials/...
 step "go test" go test ./cmd/... ./internal/... ./tutorials/...
+# highlight/ is a module of its own, because transit needs a newer Go than the
+# tutorials teach (D11).
+step "go vet highlight" go -C highlight vet ./...
+step "go test highlight" go -C highlight test ./...
 step "node test" node --test "src/lib/*.test.mjs"
 step prettier pnpm exec prettier --check .
 step "astro check" pnpm exec astro check

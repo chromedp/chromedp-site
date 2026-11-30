@@ -30,9 +30,11 @@ jobs:
         with:
           node-version-file: .node-version
           cache: pnpm
+      # The build colors the Go code with transit, which needs the Go of
+      # highlight/go.mod, a newer Go than the tutorials of go.mod need (D11).
       - uses: actions/setup-go@v7
         with:
-          go-version-file: go.mod
+          go-version-file: highlight/go.mod
       - run: pnpm install --frozen-lockfile
       # Ubuntu 24.04 stops a user namespace without privileges, which the
       # sandbox of Chrome needs. chromedp's own workflow lifts the limit the

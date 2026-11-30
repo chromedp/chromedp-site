@@ -81,7 +81,7 @@ class Player {
   private logSummary: HTMLElement;
   private log: HTMLOListElement;
 
-  constructor(figure: HTMLElement, tl: Timeline, base: string) {
+  constructor(figure: HTMLElement, tl: Timeline, base: string, colored?: string[]) {
     this.tl = tl;
     this.base = base;
 
@@ -100,7 +100,10 @@ class Player {
       .forEach((text, i) => {
         const line = el("span", "cdp-player__line");
         line.dataset.n = String(i + 1);
-        line.textContent = text + "\n";
+        // The colored lines come from highlight.json of the build, which is
+        // HTML of this site and not of the page that the recording shows.
+        if (colored && colored[i] !== undefined) line.innerHTML = colored[i] + "\n";
+        else line.textContent = text + "\n";
         this.lines.push(line);
         pre.append(line);
       });
@@ -296,7 +299,9 @@ async function start(figure: HTMLElement, button: HTMLButtonElement): Promise<vo
     const res = await fetch(base + "timeline.json");
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
     const tl = (await res.json()) as Timeline;
-    const player = new Player(figure, tl, base);
+    const json = figure.querySelector("script.cdp-rec__lines")?.textContent;
+    const colored = json ? (JSON.parse(json) as string[]) : undefined;
+    const player = new Player(figure, tl, base, colored);
     figure.querySelector<HTMLElement>(".cdp-player")?.focus();
     player.toggle();
   } catch (err) {

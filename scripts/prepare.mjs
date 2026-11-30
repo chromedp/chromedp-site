@@ -1,6 +1,7 @@
 // Runs before `astro dev` and `astro build`. It makes public/admin/, the web
 // editor of the site, from cms/ and from the Sveltia CMS package of
-// package.json:
+// package.json, and src/data/generated/highlight.json, the colors of the Go
+// code of the site (see src/lib/highlight.mjs):
 //
 // 1. Removes public/admin/, which an earlier run made.
 // 2. Writes public/admin/config.yml: cms/config.yml, with one collection for
@@ -17,6 +18,7 @@
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parse, stringify } from "yaml";
+import { write as writeHighlight } from "../src/lib/highlight.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const adminDir = join(root, "public", "admin");
@@ -86,6 +88,10 @@ await cp(join(sveltiaDir, "chunks"), join(adminDir, "chunks"), {
   recursive: true,
   filter: (src) => !src.endsWith(".map"),
 });
+
+// The colors of the Go code of the site, from the program highlight/ (D11).
+const texts = writeHighlight();
+console.log(`highlight: colored ${texts} Go texts with transit`);
 
 console.log(
   `cms: wrote public/admin/ with ${config.collections.length} collections` +
