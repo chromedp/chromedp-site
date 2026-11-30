@@ -24,8 +24,10 @@ func TestTutorials(t *testing.T) {
 	}
 	for _, mainGo := range dirs {
 		dir := filepath.Dir(mainGo)
+		// The tutorials run one at a time. Each one builds with go run and
+		// starts a Chrome of its own, and five at once on a small runner of
+		// GitHub took longer than the timeout of 30 seconds of a tutorial.
 		t.Run(dir, func(t *testing.T) {
-			t.Parallel()
 			want, err := os.ReadFile(filepath.Join(dir, "expected.txt"))
 			if err != nil {
 				t.Fatalf("the tutorial has no expected.txt: %v", err)
