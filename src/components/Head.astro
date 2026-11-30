@@ -1,7 +1,7 @@
 ---
 // Starlight's head, with the link to the Markdown twin of the page, for
-// agents, the script that plays the recordings of a page, and the copy
-// button of the code blocks of Go.
+// agents, the script that plays the recordings of a page, the copy button of
+// the code blocks of Go, and the animated logo of the home page.
 import Default from "@astrojs/starlight/components/Head.astro";
 
 const path = Astro.url.pathname.replace(/\/$/, "");
@@ -16,4 +16,5 @@ const twin = (path === "" ? "/index" : path) + ".md";
 <script>
   import "../scripts/player.ts";
   import "../scripts/code.ts";
+  import "../scripts/logo.ts";
 </script>

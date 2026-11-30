@@ -1,4 +1,4 @@
-# The home page. Its image is not in the editor. It has the sidebar of the
+# The home page. Its image, the animated logo, is not in the editor. It has the sidebar of the
 # other pages, and its "Next" link goes to the first page of the sidebar.
 name: home
 label: Home page
@@ -9,6 +9,7 @@ files:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: description, label: Description, widget: text }
+      - { name: tableOfContents, label: Table of contents, widget: hidden, default: false }
       - { name: prev, label: Previous, widget: hidden, default: false }
       - name: next
         label: The link "Next" at the bottom
@@ -25,7 +26,7 @@ files:
             label: Image
             widget: object
             fields:
-              - { name: file, label: File, widget: hidden }
+              - { name: html, label: HTML, widget: hidden }
           - name: actions
             label: Buttons
             widget: list

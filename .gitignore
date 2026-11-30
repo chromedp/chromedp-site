@@ -34,3 +34,6 @@ pnpm-debug.log*
 
 # made by scripts/prepare.mjs from the Go code of the site (D11)
 /src/data/generated/highlight.json
+
+# made by scripts/prepare.mjs from src/assets/logo.svg (D12)
+/public/logo.json

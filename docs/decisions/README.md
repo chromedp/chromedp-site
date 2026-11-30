@@ -28,3 +28,4 @@ wrong.
 | [D9](D009-every-page-has-a-markdown-twin-for-agents.md)                          | Every page has a Markdown twin for agents                          | Proposed |
 | [D10](D010-the-site-is-at-https-chromedp-dev-on-github-pages.md)                 | The site is at https://chromedp.dev on GitHub Pages                | Decided  |
 | [D11](D011-the-go-code-has-the-colors-of-transit.md)                             | The Go code has the colors of transit                              | Decided  |
+| [D12](D012-the-home-page-shows-the-logo-as-an-animation.md)                      | The home page shows the logo as an animation                       | Decided  |

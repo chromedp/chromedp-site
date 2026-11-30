@@ -44,7 +44,8 @@ add a row for it or delete it.
    by `cmd/record` from a tutorial and its script in `recordings/`.
    `src/data/generated/examples.json` is made by `cmd/gen` from
    `chromedp/examples`. `src/data/generated/highlight.json` is made by each
-   build from the Go code of the site (D11), and is not committed. Change the
+   build from the Go code of the site (D11), and `public/logo.json` from
+   `src/assets/logo.svg` (D12). Neither is committed. Change the
    source, then make the file again.
 
 2. A page is a `.md` file, never `.mdx`, so that the web editor can open it.

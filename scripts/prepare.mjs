@@ -19,6 +19,7 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parse, stringify } from "yaml";
 import { write as writeHighlight } from "../src/lib/highlight.mjs";
+import { execFileSync } from "node:child_process";
 
 const root = new URL("..", import.meta.url).pathname;
 const adminDir = join(root, "public", "admin");
@@ -88,6 +89,9 @@ await cp(join(sveltiaDir, "chunks"), join(adminDir, "chunks"), {
   recursive: true,
   filter: (src) => !src.endsWith(".map"),
 });
+
+// The animated logo of the home page, from the logo (D12).
+execFileSync("node", [join(root, "scripts", "logo-lottie.mjs")], { stdio: "inherit" });
 
 // The colors of the Go code of the site, from the program highlight/ (D11).
 const texts = writeHighlight();

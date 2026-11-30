@@ -459,3 +459,64 @@
   width: 100%;
   height: auto;
 }
+
+/* The animated logo of the home page (D12). src/scripts/logo.ts plays it in
+   the figure, and a click stops it. On a phone, the logo is small, so that
+   the title and the buttons show without a scroll. */
+.cdp-logo {
+  margin: 0;
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+
+.cdp-logo img,
+.cdp-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero > .hero-html {
+  width: min(40%, 9rem);
+}
+
+/* On a wider screen, the logo is in the column at the right, and its top is
+   at the top of the title. */
+@media (min-width: 50rem) {
+  .hero {
+    align-items: start;
+    padding-block: 2rem 1.5rem;
+  }
+
+  .hero > .hero-html {
+    width: min(100%, 15rem);
+    margin-inline: auto 0;
+  }
+}
+
+/* The bar "On this page", which shows until the sidebar at the right has
+   room, at 72rem. It is lower than the 3rem of Starlight. */
+@media (max-width: 71.99rem) {
+  :root {
+    --sl-mobile-toc-height: 2.375rem;
+  }
+
+  mobile-starlight-toc summary {
+    padding-block: 0.25rem;
+  }
+
+  mobile-starlight-toc .toggle {
+    padding-block: 0.3rem;
+  }
+}
+
+/* The logo of the site title, in the bar at the top. Starlight makes it as
+   high as the bar allows, which is large next to the name, so it is smaller
+   here. */
+.site-title {
+  gap: 0.6rem;
+}
+
+.site-title img {
+  height: 1.625rem;
+}

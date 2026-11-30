@@ -1,6 +1,7 @@
 ---
 title: chromedp
 description: Drive Chrome from Go over the Chrome DevTools Protocol. Tutorials with runnable programs and recordings of each step.
+tableOfContents: false
 prev: false
 next:
   link: /start/install/
@@ -8,7 +9,7 @@ next:
 hero:
   tagline: Drive Chrome from Go. chromedp talks to the browser over the Chrome DevTools Protocol, with no Node, Selenium or WebDriver.
   image:
-    file: ../../assets/logo.svg
+    html: '<figure class="cdp-logo" role="img" aria-label="The chromedp logo, a gear that turns around the Chrome logo"><img src="/favicon.svg" alt="" width="200" height="200"></figure>'
   actions:
     - text: Install
       link: /start/install/
