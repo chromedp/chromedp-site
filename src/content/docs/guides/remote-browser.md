@@ -40,6 +40,34 @@ defer cancel()
 The rest of the program does not change. `cancel` closes the tab, and the
 browser keeps running, because the program did not start it.
 
+## The forms of the address
+
+`remote.NewAllocator` takes the address in one of three forms:
+
+- A bare address of the debugging port, such as `ws://127.0.0.1:9222/` or
+  `http://127.0.0.1:9222/`. It has no query, and its path is `/`, `/json` or
+  `/json/version`. The allocator asks `/json/version` for the address of the
+  WebSocket, over `https` for `wss`. A host name, such as
+  `ws://headless-shell:9222/`, works too.
+- The address of the WebSocket of Chrome, such as
+  `ws://127.0.0.1:9222/devtools/browser/ID`. The allocator connects to it.
+- Any other address, such as the complete address of a hosted browser
+  service, with a path or a query of its own. The allocator connects to it as
+  it is.
+
+A hosted service can need a header on the WebSocket request. Set it with
+`remote.WithDialHTTPHeader`:
+
+```go
+allocCtx, cancelAlloc := remote.NewAllocator(context.Background(), os.Getenv("BROWSER_URL"),
+	remote.WithDialHTTPHeader(http.Header{"Authorization": {"Bearer " + os.Getenv("BROWSER_TOKEN")}}),
+)
+```
+
+Read a token from the environment, and do not print the address, because its
+query can hold the token. Before chromedp v0.24.2, a complete address needed
+the option `remote.NoModifyURL`. That option is gone, and no address needs it.
+
 :::caution
 The debugging port gives full control of the browser to anyone who reaches
 it. Do not open it to a network that you do not trust.
