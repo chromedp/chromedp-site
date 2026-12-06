@@ -21,6 +21,25 @@ docker run -d -p 9222:9222 --rm --name headless-shell docker.io/chromedp/headles
 Podman takes the same arguments. A large page can need more shared memory
 than the default of the container. Add `--shm-size 2G` for it.
 
+To run Chrome as a user with no privileges, add `--user nobody`. To give
+Chrome more flags, put them after the name of the image:
+
+```sh
+docker run -d -p 9222:9222 --rm --name headless-shell --user nobody docker.io/chromedp/headless-shell --window-size=1920,1080
+```
+
+Do not replace the entrypoint of the image, `/headless-shell/run.sh`. In the
+container, Chrome listens only on `127.0.0.1`, on port 9223, and it ignores
+`--remote-debugging-address`. `run.sh` starts `socat`, which accepts
+connections on port 9222 over IPv6 and IPv4, and sends them to port 9223.
+Without `run.sh`, the published port cannot reach Chrome.
+
+The repository of the image takes no issues or pull requests. If you have a
+problem with the image, start a discussion in the
+[discussions of chromedp](https://github.com/chromedp/chromedp/discussions).
+Give the tag of the image, the version of Chrome, the command that starts the
+container, and the error.
+
 ## Connect
 
 The package `github.com/chromedp/chromedp/remote` connects to the browser.

@@ -28,6 +28,10 @@ Ask questions and report bugs in the
 [discussions of chromedp](https://github.com/chromedp/chromedp/discussions).
 Give a short program that shows the problem.
 
+Report the problems of the container image chromedp/headless-shell there too.
+Its repository takes no issues or pull requests. See
+[Run Chrome in a container](/guides/remote-browser/#run-chrome-in-a-container).
+
 ## The versions of this site
 
 The tutorials use the versions of chromedp and cdproto that the file
